@@ -1,0 +1,3642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1b1d16" />
+  <meta name="color-scheme" content="dark light" />
+  <title>Center for Applied ai — Vibe Coding Guide & Notes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+:root {
+  color-scheme: dark;
+      /* Dark theme (default) */
+      --bg-primary: #1b1d16;
+      --bg-secondary: #23251b;
+      --bg-card: #2d3124;
+      --bg-card-hover: #393e2d;
+      --border-color: #4c513d;
+      --border-focus: #a6aa73;
+      --text-main: #f4f0df;
+      --text-muted: #cbc5ad;
+      --text-subtle: #aaa58f;
+      
+      /* Accents */
+      --accent-vibe: #c47a55;
+      --accent-vibe-light: #ddb08a;
+      --accent-vibe-dark: #98563a;
+      --accent-gh: #809c64;
+      --accent-railway: #bc6650;
+      --accent-blue: #7f9c98;
+      --accent-amber: #cda44f;
+      --accent-emerald: #87a66a;
+      --accent-purple: #a06f55;
+
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --shadow-soft: 0 10px 30px -10px rgba(0, 0, 0, 0.6);
+    }
+
+    /* Light theme */
+    html.light {
+      color-scheme: light;
+      --bg-primary: #f2eddf;
+      --bg-secondary: #faf7ed;
+      --bg-card: #ebe4d2;
+      --bg-card-hover: #dfd4b8;
+      --border-color: #bdb493;
+      --border-focus: #657b48;
+      --text-main: #2e3025;
+      --text-muted: #60634f;
+      --text-subtle: #7a7b66;
+      
+      --accent-vibe: #9a5a3c;
+      --accent-vibe-light: #c47a55;
+      --accent-vibe-dark: #74452f;
+      --accent-gh: #5d7447;
+      --accent-railway: #a44f3d;
+      --accent-blue: #567775;
+      --accent-amber: #9b782f;
+      --accent-emerald: #5e7e48;
+      --accent-purple: #806044;
+
+      --shadow-soft: 0 10px 30px -10px rgba(0, 0, 0, 0.15);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-primary);
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(182, 111, 77, 0.07), transparent 24rem),
+        radial-gradient(circle at 88% 70%, rgba(127, 150, 112, 0.08), transparent 28rem);
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.6;
+      display: flex;
+      flex-direction: column;
+    }
+
+    code, pre, .mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Top Navigation Header */
+    header {
+      background: rgba(17, 23, 38, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-color);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      padding: 0.85rem 1.75rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .brand-logo {
+      width: 36px;
+      height: 36px;
+      background: linear-gradient(135deg, #a855f7 0%, #38bdf8 100%);
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: -0.02em;
+      box-shadow: 0 0 16px rgba(168, 85, 247, 0.45);
+    }
+
+    .brand-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      background: linear-gradient(to right, #ffffff, #c084fc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .brand-subtitle {
+      font-size: 0.78rem;
+      color: #c084fc;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      background: rgba(168, 85, 247, 0.15);
+      padding: 0.15rem 0.5rem;
+      border-radius: 6px;
+      border: 1px solid rgba(168, 85, 247, 0.3);
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 0.6rem;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.45rem 0.85rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.825rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--border-color);
+      background: var(--bg-card);
+      color: var(--text-main);
+      transition: all 0.2s ease;
+      text-decoration: none;
+    }
+
+    .btn:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--text-subtle);
+    }
+
+    .btn-primary {
+      background: #2563eb;
+      border-color: #1d4ed8;
+      color: #fff;
+    }
+    .btn-primary:hover {
+      background: #1d4ed8;
+    }
+
+    .btn-danger {
+      color: #f87171;
+    }
+    .btn-danger:hover {
+      background: rgba(248, 113, 113, 0.1);
+      border-color: #f87171;
+    }
+
+    /* Layout Split */
+    .app-container {
+      display: flex;
+      flex: 1;
+      height: calc(100dvh - 65px);
+      overflow: hidden;
+    }
+
+    /* Content Area (Left) — takes remaining space */
+    .content-pane {
+      flex: 1 1 auto;
+      min-width: 0;
+      overflow-y: auto;
+      padding: 1.75rem 2rem;
+      border-right: 1px solid var(--border-color);
+    }
+
+    /* Resize Handle between panes */
+    .resize-handle {
+      flex: 0 0 7px;
+      background: transparent;
+      cursor: col-resize;
+      touch-action: none;
+      position: relative;
+      z-index: 10;
+      transition: background 0.15s;
+    }
+
+    .resize-handle::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 2px;
+      width: 3px;
+      border-radius: 2px;
+      background: var(--border-color);
+      transition: background 0.15s;
+    }
+
+    .resize-handle:hover::after,
+    .resize-handle.dragging::after {
+      background: #a855f7;
+    }
+
+    .resize-handle.dragging {
+      cursor: col-resize;
+    }
+
+    .resize-handle.dragging::after {
+      width: 5px;
+      left: 1px;
+      background: #c084fc;
+      box-shadow: 0 0 8px rgba(168, 85, 247, 0.5);
+    }
+
+    /* Workspace pane — width controlled by JS via CSS variable */
+    .notes-pane {
+      flex: 0 0 var(--notes-pane-width, 400px);
+      min-width: 280px;
+      max-width: 70vw;
+      background: var(--bg-secondary);
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    @media (max-width: 1024px) {
+      .app-container {
+        flex-direction: column;
+        height: auto;
+        overflow: visible;
+      }
+      .content-pane {
+        flex: 1 1 auto;
+        border-right: none;
+        border-bottom: 1px solid var(--border-color);
+      }
+      .resize-handle {
+        display: none;
+      }
+      .notes-pane {
+        flex: 1 1 auto;
+        width: 100% !important;
+        max-width: 100%;
+        height: auto;
+      }
+    }
+
+    .app-container.workspace-hidden .resize-handle {
+      display: none;
+    }
+
+    .hero-banner {
+      background: linear-gradient(135deg, rgba(168, 85, 247, 0.14) 0%, rgba(56, 189, 248, 0.12) 100%);
+      border: 1px solid rgba(168, 85, 247, 0.35);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .hero-banner h1 {
+      font-size: 1.6rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.4rem;
+    }
+
+    .hero-banner p {
+      color: #cbd5e1;
+      font-size: 0.925rem;
+      line-height: 1.55;
+    }
+
+    .vibe-callout {
+      margin-top: 0.9rem;
+      background: rgba(0, 0, 0, 0.3);
+      border-left: 3px solid #a855f7;
+      padding: 0.6rem 0.9rem;
+      border-radius: 0 6px 6px 0;
+      font-size: 0.825rem;
+      color: #e9d5ff;
+    }
+
+    /* Filters Bar */
+    .filter-section {
+      margin-bottom: 1.5rem;
+    }
+
+    .filter-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-subtle);
+      margin-bottom: 0.5rem;
+      font-weight: 700;
+    }
+
+    .filters-bar {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .filter-chip {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      padding: 0.35rem 0.85rem;
+      border-radius: 9999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s;
+    }
+
+    .filter-chip.active, .filter-chip:hover {
+      background: var(--border-color);
+      color: #fff;
+      border-color: #38bdf8;
+    }
+
+    /* Stack Cards */
+    .stack-cards-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .stack-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 1.4rem;
+      position: relative;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .stack-card:hover {
+      border-color: #38bdf855;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .stack-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 0.85rem;
+      gap: 0.75rem;
+    }
+
+    .stack-title-group {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .stack-badge-rank {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .badge-purple { background: rgba(168, 85, 247, 0.2); color: #c084fc; }
+    .badge-sky    { background: rgba(56, 189, 248, 0.2); color: #38bdf8; }
+    .badge-green  { background: rgba(16, 185, 129, 0.2); color: #34d399; }
+    .badge-amber  { background: rgba(245, 158, 11, 0.2); color: #fbbf24; }
+    .badge-slate  { background: rgba(55, 118, 171, 0.2); color: #60a5fa; }
+
+    .stack-platform-tag {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 0.15rem 0.5rem;
+      border-radius: 4px;
+      background: #1e293b;
+      color: #cbd5e1;
+      border: 1px solid #334155;
+    }
+
+    .stack-platform-tag.gh {
+      background: rgba(46, 164, 79, 0.15);
+      color: #4ade80;
+      border-color: rgba(46, 164, 79, 0.3);
+    }
+
+    .stack-platform-tag.railway {
+      background: rgba(235, 87, 87, 0.15);
+      color: #f87171;
+      border-color: rgba(235, 87, 87, 0.3);
+    }
+
+    .stack-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #fff;
+      width: 100%;
+      margin-top: 0.25rem;
+    }
+
+    .stack-subtitle {
+      font-size: 0.85rem;
+      color: #93c5fa;
+      font-weight: 500;
+      margin-top: 0.15rem;
+    }
+
+    .quick-note-btn {
+      background: transparent;
+      border: 1px solid var(--border-color);
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      padding: 0.35rem 0.65rem;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      white-space: nowrap;
+      transition: all 0.2s;
+    }
+
+    .quick-note-btn:hover {
+      background: var(--bg-card-hover);
+      color: #fff;
+      border-color: #38bdf8;
+    }
+
+    /* Vibe Factor Box */
+    .vibe-factor {
+      background: rgba(168, 85, 247, 0.09);
+      border: 1px solid rgba(168, 85, 247, 0.25);
+      border-radius: var(--radius-sm);
+      padding: 0.65rem 0.9rem;
+      margin: 0.75rem 0;
+      font-size: 0.83rem;
+      color: #e9d5ff;
+    }
+    .vibe-factor strong {
+      color: #c084fc;
+    }
+
+    .components-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 0.65rem;
+      margin: 0.85rem 0;
+      padding: 0.85rem;
+      background: rgba(0, 0, 0, 0.25);
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(255, 255, 255, 0.04);
+    }
+
+    .component-item {
+      font-size: 0.825rem;
+    }
+
+    .component-item strong {
+      color: var(--text-muted);
+      display: block;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .platform-advantage {
+      margin-top: 0.85rem;
+      padding-top: 0.85rem;
+      border-top: 1px dashed var(--border-color);
+    }
+
+    .platform-advantage h4 {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #94a3b8;
+      margin-bottom: 0.4rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .advantage-points {
+      list-style: none;
+      font-size: 0.85rem;
+      color: #cbd5e1;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .advantage-points li {
+      position: relative;
+      padding-left: 1.25rem;
+    }
+
+    .advantage-points li::before {
+      content: "✦";
+      position: absolute;
+      left: 0.2rem;
+      color: #38bdf8;
+      font-size: 0.85rem;
+      line-height: 1.6;
+    }
+
+    /* Comparison Box */
+    .comparison-grid {
+      margin-top: 2rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    @media (max-width: 650px) {
+      .comparison-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .platform-card {
+      background: #111a2e;
+      border: 1px solid #1e3a8a;
+      border-radius: var(--radius-md);
+      padding: 1.15rem;
+    }
+
+    .platform-card.gh-card {
+      border-color: rgba(46, 164, 79, 0.4);
+      background: rgba(46, 164, 79, 0.05);
+    }
+
+    .platform-card.railway-card {
+      border-color: rgba(235, 87, 87, 0.4);
+      background: rgba(235, 87, 87, 0.05);
+    }
+
+    .platform-card h3 {
+      font-size: 0.95rem;
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .platform-card p {
+      font-size: 0.825rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* ========================================================
+       TOOLS LANDSCAPE (Classes of Vibe Coding Tools)
+       ======================================================== */
+    .tools-section-header {
+      margin: 2.25rem 0 1rem 0;
+    }
+
+    .tools-section-header h2 {
+      font-size: 1.3rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .tools-section-header p {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      margin-top: 0.25rem;
+      line-height: 1.55;
+    }
+
+    .tools-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    @media (max-width: 860px) {
+      .tools-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .tool-class-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      transition: border-color 0.2s;
+    }
+
+    .tool-class-card:hover {
+      border-color: rgba(168, 85, 247, 0.45);
+    }
+
+    .tool-class-card.recommended {
+      border-color: rgba(168, 85, 247, 0.55);
+      background: linear-gradient(180deg, rgba(168, 85, 247, 0.08) 0%, var(--bg-card) 60%);
+    }
+
+    .tool-class-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.5rem;
+    }
+
+    .tool-class-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .tool-class-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      font-size: 0.95rem;
+      background: rgba(168, 85, 247, 0.15);
+      border: 1px solid rgba(168, 85, 247, 0.3);
+      flex-shrink: 0;
+    }
+
+    .tool-difficulty {
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--text-subtle);
+      background: #0f1624;
+      border: 1px solid var(--border-color);
+      padding: 0.2rem 0.5rem;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .tool-difficulty .dots {
+      color: #c084fc;
+      letter-spacing: 0.1em;
+    }
+
+    .tool-class-desc {
+      font-size: 0.83rem;
+      color: #cbd5e1;
+      line-height: 1.55;
+    }
+
+    .tool-examples {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+
+    .tool-example-chip {
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: #c4b5fd;
+      background: rgba(168, 85, 247, 0.12);
+      border: 1px solid rgba(168, 85, 247, 0.28);
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+    }
+
+    .tool-pros-cons {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.6rem;
+      margin-top: 0.15rem;
+    }
+
+    @media (max-width: 480px) {
+      .tool-pros-cons {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .tool-pros, .tool-cons {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+      font-size: 0.78rem;
+      line-height: 1.4;
+    }
+
+    .tool-pros li {
+      color: #a7f3d0;
+      position: relative;
+      padding-left: 1.05rem;
+    }
+
+    .tool-pros li::before {
+      content: "＋";
+      position: absolute;
+      left: 0;
+      color: #34d399;
+      font-weight: 700;
+    }
+
+    .tool-cons li {
+      color: #fde68a;
+      position: relative;
+      padding-left: 1.05rem;
+    }
+
+    .tool-cons li::before {
+      content: "－";
+      position: absolute;
+      left: 0;
+      color: #f59e0b;
+      font-weight: 700;
+    }
+
+    .tools-path {
+      margin-top: 1rem;
+      background: rgba(168, 85, 247, 0.07);
+      border: 1px dashed rgba(168, 85, 247, 0.4);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.15rem;
+      font-size: 0.83rem;
+      color: #e9d5ff;
+      line-height: 1.65;
+    }
+
+    .tools-path strong {
+      color: #c084fc;
+    }
+
+    .tools-path .path-step {
+      display: inline-block;
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(168, 85, 247, 0.3);
+      color: #f1f5f9;
+      border-radius: 6px;
+      padding: 0.1rem 0.5rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin: 0.1rem 0.15rem;
+      white-space: nowrap;
+    }
+
+    .cli-primer {
+      margin-top: 1rem;
+      padding: 1.1rem;
+      border: 1px solid rgba(127, 150, 112, 0.42);
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, rgba(127, 150, 112, 0.10), rgba(182, 111, 77, 0.07));
+    }
+
+    .cli-primer h3 {
+      color: var(--text-main);
+      font-size: 1.05rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .cli-primer > p,
+    .cli-primer li {
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      line-height: 1.55;
+    }
+
+    .cli-primer-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.75rem;
+      margin-top: 0.85rem;
+    }
+
+    .cli-primer-step {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 0.75rem;
+    }
+
+    .cli-primer-step strong {
+      display: block;
+      color: var(--accent-vibe-light);
+      font-size: 0.8rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .cli-example {
+      margin-top: 0.85rem;
+      padding: 0.85rem;
+      border-radius: var(--radius-sm);
+      background: rgba(0, 0, 0, 0.22);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      font-size: 0.8rem;
+      line-height: 1.55;
+    }
+
+    .cli-safety {
+      margin-top: 0.75rem;
+      border-left: 3px solid var(--accent-amber);
+      padding: 0.25rem 0 0.25rem 0.7rem;
+      color: var(--text-muted);
+      font-size: 0.78rem;
+    }
+
+    .setup-tool-ref {
+      position: relative;
+      cursor: help;
+      text-decoration: underline dotted;
+      text-underline-offset: 0.18em;
+    }
+
+    .setup-tool-ref::after {
+      content: attr(data-tooltip);
+      position: absolute;
+      z-index: 1000;
+      left: 50%;
+      bottom: calc(100% + 0.5rem);
+      width: max-content;
+      max-width: min(260px, 80vw);
+      padding: 0.45rem 0.6rem;
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      background: var(--bg-primary);
+      color: var(--text-main);
+      box-shadow: var(--shadow-soft);
+      font-size: 0.72rem;
+      font-weight: 600;
+      line-height: 1.35;
+      text-align: left;
+      white-space: normal;
+      opacity: 0;
+      visibility: hidden;
+      transform: translate(-50%, 3px);
+      transition: opacity 0.15s ease, transform 0.15s ease, visibility 0.15s;
+      pointer-events: none;
+    }
+
+    .setup-tool-ref:hover::after,
+    .setup-tool-ref:focus::after {
+      opacity: 1;
+      visibility: visible;
+      transform: translate(-50%, 0);
+    }
+
+    @media (max-width: 860px) {
+      .cli-primer-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .windows-setup-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .setup-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 1rem;
+    }
+
+    .setup-card.recommended {
+      border-color: rgba(182, 111, 77, 0.48);
+      background: linear-gradient(180deg, rgba(182, 111, 77, 0.10), var(--bg-card));
+    }
+
+    .setup-card h3 {
+      font-size: 0.95rem;
+      margin-bottom: 0.45rem;
+      color: var(--text-main);
+    }
+
+    .setup-card p,
+    .setup-card li {
+      color: var(--text-muted);
+      font-size: 0.82rem;
+    }
+
+    .setup-card ul {
+      margin: 0.35rem 0 0 1.1rem;
+    }
+
+    .install-table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      margin-top: 1rem;
+      background: var(--bg-card);
+    }
+
+    .install-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 760px;
+    }
+
+    .install-table th,
+    .install-table td {
+      padding: 0.75rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border-color);
+      vertical-align: middle;
+      font-size: 0.78rem;
+    }
+
+    .install-table th {
+      color: var(--text-main);
+      background: rgba(182, 111, 77, 0.08);
+      font-weight: 800;
+    }
+
+    .install-table td {
+      color: var(--text-muted);
+    }
+
+    .install-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .install-command {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .install-command code {
+      flex: 1;
+      min-width: 0;
+      padding: 0.45rem 0.55rem;
+      border-radius: 6px;
+      background: rgba(0, 0, 0, 0.25);
+      color: var(--text-main);
+      white-space: normal;
+      overflow-wrap: anywhere;
+    }
+
+    .copy-command-btn {
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      background: var(--bg-secondary);
+      color: var(--text-main);
+      padding: 0.35rem 0.5rem;
+      cursor: pointer;
+      white-space: nowrap;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    .copy-command-btn:hover {
+      border-color: var(--accent-vibe);
+      color: var(--accent-vibe-light);
+    }
+
+    .setup-callout {
+      margin-top: 1rem;
+      border-left: 3px solid var(--accent-vibe);
+      background: rgba(182, 111, 77, 0.08);
+      border-radius: 0 8px 8px 0;
+      padding: 0.75rem 0.9rem;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+    }
+
+    @media (max-width: 860px) {
+      .windows-setup-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .notes-toolbar {
+      padding: 0.85rem 1.25rem;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(17, 23, 38, 0.7);
+    }
+
+    .notes-title-group h2 {
+      font-size: 1rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .save-indicator {
+      font-size: 0.75rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      color: var(--accent-emerald);
+      margin-top: 0.15rem;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .save-pulse {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent-emerald);
+      box-shadow: 0 0 6px var(--accent-emerald);
+    }
+
+    .notes-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      background: var(--bg-primary);
+      padding: 0.4rem 1rem 0;
+      border-bottom: 1px solid var(--border-color);
+      gap: 0.4rem;
+    }
+
+    .tab-btn {
+      padding: 0.45rem 0.75rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      border: 1px solid transparent;
+      border-bottom: none;
+      background: transparent;
+      border-top-left-radius: 6px;
+      border-top-right-radius: 6px;
+      cursor: pointer;
+      transition: all 0.15s;
+      white-space: nowrap;
+    }
+
+    .tab-btn.active {
+      color: #fff;
+      background: var(--bg-secondary);
+      border-color: var(--border-color);
+      border-bottom: 1px solid var(--bg-secondary);
+      margin-bottom: -1px;
+    }
+
+    .tab-badge {
+      background: rgba(168, 85, 247, 0.25);
+      color: #c084fc;
+      font-size: 0.65rem;
+      padding: 0.1rem 0.35rem;
+      border-radius: 999px;
+      margin-left: 0.3rem;
+    }
+
+    .notes-editor-container {
+      flex: 1;
+      min-height: 0;
+      padding: 1.15rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      overflow-y: auto;
+    }
+
+    .scratchpad-textarea {
+      width: 100%;
+      min-height: 280px;
+      max-height: 480px;
+      background: #0b0f17;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 0.9rem;
+      color: #e2e8f0;
+      font-size: 0.875rem;
+      line-height: 1.6;
+      resize: none;
+      outline: none;
+      overflow-y: auto;
+      transition: border-color 0.2s;
+    }
+
+    .scratchpad-textarea:focus {
+      border-color: var(--border-focus);
+      box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
+    }
+
+    /* Stack Specific Notes list */
+    .stack-notes-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .stack-note-item {
+      background: #141c2c;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 0.85rem;
+    }
+
+    .stack-note-item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.4rem;
+    }
+
+    .stack-note-item-header span {
+      font-weight: 700;
+      font-size: 0.825rem;
+      color: #93c5fd;
+    }
+
+    .stack-note-item textarea {
+      width: 100%;
+      min-height: 75px;
+      max-height: 260px;
+      background: #0b0f17;
+      border: 1px solid #1f2d42;
+      border-radius: 6px;
+      color: #f1f5f9;
+      font-size: 0.825rem;
+      padding: 0.5rem;
+      outline: none;
+      resize: vertical;
+      overflow-y: auto;
+    }
+
+    .stack-note-item textarea:focus {
+      border-color: #38bdf8;
+    }
+
+    /* Checklist Section */
+    .checklist-container {
+      background: #141d2e;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 1rem;
+    }
+
+    .checklist-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+      color: var(--text-main);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .checklist-items {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .checklist-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.5rem;
+      font-size: 0.825rem;
+      cursor: pointer;
+      user-select: none;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    .checklist-item input[type="checkbox"] {
+      cursor: pointer;
+      accent-color: #a855f7;
+      width: 16px;
+      height: 16px;
+      margin-top: 2px;
+    }
+
+    .checklist-item.checked span {
+      text-decoration: line-through;
+      color: var(--text-subtle);
+    }
+
+    /* ========================================================
+       NEW: PROMPT LIBRARY STYLES (Organized by Type & Utility)
+       ======================================================== */
+    .prompt-lib-header {
+      background: rgba(0, 0, 0, 0.2);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 0.75rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .prompt-lib-header p {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .prompt-search {
+      width: 100%;
+      margin-top: 0.6rem;
+      padding: 0.55rem 0.7rem;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      background: #0b0f17;
+      color: var(--text-main);
+      font: inherit;
+      font-size: 0.78rem;
+    }
+
+    .prompt-search:focus {
+      outline: 2px solid transparent;
+      border-color: var(--border-focus);
+      box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.18);
+    }
+
+    .prompt-filters {
+      display: flex;
+      gap: 0.35rem;
+      margin: 0.5rem 0 0.85rem 0;
+      flex-wrap: wrap;
+    }
+
+    .prompt-filter-btn {
+      background: #0f1624;
+      border: 1px solid var(--border-color);
+      color: var(--text-muted);
+      font-size: 0.72rem;
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.15s;
+    }
+
+    .prompt-filter-btn.active, .prompt-filter-btn:hover {
+      background: #1e293b;
+      color: #38bdf8;
+      border-color: #38bdf8;
+    }
+
+    .prompts-container {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .prompt-card {
+      background: #141c2c;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 0.85rem;
+      transition: border-color 0.2s;
+    }
+
+    .prompt-card:hover {
+      border-color: #38bdf844;
+    }
+
+    .prompt-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 0.4rem;
+      gap: 0.5rem;
+    }
+
+    .prompt-meta {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+
+    .prompt-badge-type {
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      font-weight: 800;
+      padding: 0.15rem 0.45rem;
+      border-radius: 4px;
+      letter-spacing: 0.04em;
+    }
+
+    .type-scaffold { background: rgba(56, 189, 248, 0.15); color: #38bdf8; }
+    .type-github { background: rgba(46, 164, 79, 0.15); color: #4ade80; }
+    .type-railway { background: rgba(235, 87, 87, 0.15); color: #f87171; }
+    .type-baas { background: rgba(168, 85, 247, 0.15); color: #c084fc; }
+    .type-debug { background: rgba(245, 158, 11, 0.15); color: #fbbf24; }
+
+    .prompt-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #f1f5f9;
+      margin-top: 0.2rem;
+    }
+
+    .prompt-utility-desc {
+      font-size: 0.76rem;
+      color: var(--text-subtle);
+      margin-bottom: 0.5rem;
+    }
+
+    .prompt-text-box {
+      background: #090d16;
+      border: 1px solid #1e2a3f;
+      border-radius: 6px;
+      padding: 0.65rem;
+      font-size: 0.78rem;
+      color: #cbd5e1;
+      line-height: 1.5;
+      position: relative;
+      font-family: 'JetBrains Mono', monospace;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .prompt-actions {
+      display: flex;
+      gap: 0.4rem;
+      margin-top: 0.5rem;
+      justify-content: flex-end;
+    }
+
+    .prompt-action-btn {
+      background: #182234;
+      border: 1px solid var(--border-color);
+      color: var(--text-muted);
+      font-size: 0.72rem;
+      padding: 0.25rem 0.6rem;
+      border-radius: 5px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      transition: all 0.15s;
+    }
+
+    .prompt-action-btn:hover {
+      background: #24344d;
+      color: #fff;
+    }
+
+    .prompt-action-btn.copy-btn:hover {
+      color: #38bdf8;
+      border-color: #38bdf8;
+    }
+
+    /* ========================================================
+       COLLAPSIBLE LAYOUT (Workspace pane + guide sections)
+       ======================================================== */
+    .app-container.workspace-hidden .notes-pane {
+      display: none;
+    }
+
+    .app-container.workspace-hidden .content-pane {
+      border-right: none;
+    }
+
+    #workspaceToggleBtn .toggle-icon,
+    .section-toggle-btn .section-chevron {
+      display: inline-block;
+      transition: transform 0.25s ease;
+    }
+
+    #workspaceToggleBtn:hover {
+      color: #c4b5fd;
+      border-color: rgba(168, 85, 247, 0.5);
+    }
+
+    .workspace-actions {
+      display: flex;
+      gap: 0.35rem;
+      align-items: center;
+    }
+
+    .workspace-actions .btn {
+      padding: 0.4rem 0.55rem;
+      font-size: 0.85rem;
+      line-height: 1;
+    }
+
+    #themeToggleBtn {
+      background: transparent;
+      border-color: transparent;
+      color: var(--text-subtle);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.35rem 0.6rem;
+      letter-spacing: 0.01em;
+    }
+
+    #themeToggleBtn:hover {
+      background: rgba(168, 85, 247, 0.08);
+      color: #d8b4fe;
+      border-color: rgba(168, 85, 247, 0.25);
+    }
+
+    .section-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: rgba(168, 85, 247, 0.1);
+      border: 1px solid rgba(168, 85, 247, 0.35);
+      color: #c4b5fd;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 0.3rem 0.65rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s;
+      white-space: nowrap;
+    }
+
+    .section-toggle-btn:hover {
+      background: rgba(168, 85, 247, 0.22);
+      color: #fff;
+    }
+
+    .collapsible-section {
+      overflow: hidden;
+    }
+
+    .collapsible-body {
+      max-height: 10000px;
+      opacity: 1;
+      transition: max-height 0.35s ease, opacity 0.25s ease, margin 0.25s ease;
+    }
+
+    .collapsible-section.collapsed .collapsible-body {
+      max-height: 0;
+      opacity: 0;
+      margin-top: 0;
+      margin-bottom: 0;
+      pointer-events: none;
+    }
+
+    .collapsible-section.collapsed .section-chevron {
+      transform: rotate(-90deg);
+    }
+
+    .tools-section-header.collapsed {
+      margin-bottom: 0.6rem;
+    }
+
+    #showWorkspaceBtn {
+      background: transparent;
+      border-color: transparent;
+      color: var(--text-subtle);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.35rem 0.6rem;
+      letter-spacing: 0.01em;
+    }
+
+    #showWorkspaceBtn:hover {
+      background: rgba(168, 85, 247, 0.08);
+      color: #d8b4fe;
+      border-color: rgba(168, 85, 247, 0.25);
+    }
+
+    #sectionControls {
+      display: flex;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+
+    .section-control-btn {
+      background: #0f1624;
+      border: 1px solid var(--border-color);
+      color: var(--text-muted);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .section-control-btn:hover {
+      color: #c4b5fd;
+      border-color: rgba(168, 85, 247, 0.5);
+    }
+
+    /* Brand Footer */
+    .brand-footer {
+      margin-top: 2rem;
+      padding: 1.25rem 1.5rem;
+      border: 1px solid var(--border-color);
+      border-top: 2px solid rgba(168, 85, 247, 0.5);
+      border-radius: var(--radius-md);
+      background: rgba(17, 23, 38, 0.6);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .brand-footer .footer-brand-line {
+      font-size: 0.9rem;
+      color: #f1f5f9;
+      font-weight: 600;
+    }
+
+    .brand-footer .footer-brand-line strong {
+      background: linear-gradient(to right, #c084fc, #93c5fd);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .brand-footer .footer-detail-line {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .brand-footer .footer-sep {
+      color: var(--text-subtle);
+    }
+
+    .brand-footer .footer-detail-line strong {
+      color: #c084fc;
+      font-weight: 700;
+    }
+
+    .brand-footer .footer-quote {
+      font-size: 0.75rem;
+      color: var(--text-subtle);
+      font-style: italic;
+      max-width: 640px;
+      margin: 0 auto;
+      line-height: 1.5;
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #1e293b;
+      color: #f8fafc;
+      border: 1px solid #334155;
+      padding: 0.65rem 1.25rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.825rem;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+      transform: translateY(100px);
+      opacity: 0;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      z-index: 999;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible,
+    textarea:focus-visible,
+    [tabindex]:focus-visible {
+      outline: 3px solid var(--border-focus);
+      outline-offset: 2px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+      }
+    }
+
+    /* ========================================================
+       LIGHT MODE OVERRIDES (hardcoded dark colors made readable)
+       ======================================================== */
+    html.light header { background: rgba(255, 255, 255, 0.92); }
+    html.light .brand-title {
+      background: linear-gradient(to right, #0f172a, #7e22ce);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    html.light .brand-subtitle { color: #7e22ce; background: rgba(126, 34, 206, 0.08); border-color: rgba(126, 34, 206, 0.25); }
+    html.light .notes-toolbar { background: rgba(248, 250, 252, 0.9); }
+    html.light .tab-btn.active { color: #0f172a; }
+    html.light .tab-badge { color: #7e22ce; }
+    html.light .filter-chip.active, html.light .filter-chip:hover { color: #0f172a; }
+    html.light .stack-title,
+    html.light .tools-section-header h2,
+    html.light .tool-class-title,
+    html.light .prompt-title { color: #0f172a; }
+
+    /* Inputs & note boxes */
+    html.light .scratchpad-textarea { background: #ffffff; color: #0f172a; }
+    html.light .prompt-search { background: #ffffff; color: #0f172a; }
+    html.light .scratchpad-textarea:focus { border-color: #7e22ce; box-shadow: 0 0 0 2px rgba(126, 34, 206, 0.15); }
+    html.light .stack-note-item,
+    html.light .prompt-card,
+    html.light .checklist-container { background: #ffffff; }
+    html.light .stack-note-item textarea { background: #f8fafc; color: #0f172a; border-color: #e2e8f0; }
+    html.light .stack-note-item textarea:focus { border-color: #7e22ce; }
+
+    /* Prompt library */
+    html.light .prompt-lib-header { background: rgba(0, 0, 0, 0.03); }
+    html.light .prompt-filter-btn { background: #ffffff; }
+    html.light .prompt-filter-btn.active, html.light .prompt-filter-btn:hover { background: #ede9fe; color: #6d28d9; border-color: #a855f7; }
+    html.light .prompt-text-box { background: #f8fafc; color: #334155; border-color: #e2e8f0; }
+    html.light .prompt-action-btn { background: #f1f5f9; }
+    html.light .type-scaffold { color: #0369a1; }
+    html.light .type-github { color: #166534; }
+    html.light .type-railway { color: #b91c1c; }
+    html.light .type-baas { color: #7e22ce; }
+    html.light .type-debug { color: #b45309; }
+
+    /* Comparison & platform cards */
+    html.light .platform-card { background: #ffffff; border-color: #bfdbfe; }
+
+    /* Tools landscape */
+    html.light .tool-difficulty { background: #f1f5f9; }
+    html.light .tool-class-desc { color: #334155; }
+    html.light .tool-example-chip { color: #6b21a8; }
+    html.light .hero-banner p { color: #334155; }
+    html.light .platform-advantage h4 { color: #64748b; }
+    html.light .stack-subtitle { color: #1d4ed8; }
+    html.light .vibe-callout { color: #6b21a8; background: rgba(0, 0, 0, 0.04); }
+    html.light .vibe-factor { color: #6b21a8; }
+    html.light .vibe-factor strong { color: #7e22ce; }
+    html.light .tools-path { color: #6b21a8; }
+    html.light .tools-path .path-step { background: rgba(0, 0, 0, 0.05); color: #0f172a; }
+    html.light .components-list { background: rgba(0, 0, 0, 0.03); }
+    html.light .advantage-points { color: #334155; }
+    html.light .advantage-points li::before { color: #7e22ce; }
+    html.light .tool-pros li { color: #166534; }
+    html.light .tool-pros li::before { color: #059669; }
+    html.light .tool-cons li { color: #92400e; }
+    html.light .tool-cons li::before { color: #b45309; }
+
+    /* Badges & small tags */
+    html.light .badge-purple { background: rgba(126, 34, 206, 0.12); color: #7e22ce; }
+    html.light .badge-sky    { background: rgba(2, 132, 199, 0.12); color: #0369a1; }
+    html.light .badge-green  { background: rgba(5, 150, 105, 0.12); color: #047857; }
+    html.light .badge-amber  { background: rgba(180, 83, 9, 0.12); color: #b45309; }
+    html.light .badge-slate  { background: rgba(29, 78, 216, 0.12); color: #1d4ed8; }
+    html.light .stack-platform-tag { background: #e2e8f0; color: #334155; border-color: #cbd5e1; }
+
+    /* Buttons */
+    html.light .btn-danger { color: #b91c1c; }
+    html.light #showWorkspaceBtn:hover,
+    html.light #themeToggleBtn:hover { color: #7e22ce; }
+    html.light .section-toggle-btn { color: #7e22ce; }
+    html.light .section-toggle-btn:hover { color: #6b21a8; background: rgba(126, 34, 206, 0.12); }
+    html.light .quick-note-btn:hover { color: #0f172a; }
+    html.light .prompt-action-btn:hover { color: #0f172a; }
+    html.light .section-control-btn:hover { color: #7e22ce; }
+
+    /* Footer & toast */
+    html.light .brand-footer { background: rgba(241, 245, 249, 0.8); }
+    html.light .brand-footer .footer-brand-line { color: #0f172a; }
+    html.light .brand-footer .footer-brand-line strong {
+      background: linear-gradient(to right, #6b21a8, #1d4ed8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    html.light .toast { background: #ffffff; color: #0f172a; border-color: #cbd5e1; }
+
+    /* Earthy palette — warm bark, moss, clay, ochre, and parchment */
+    header {
+      background: rgba(35, 37, 27, 0.94);
+      border-bottom-color: var(--border-color);
+    }
+
+    .brand-logo {
+      background: linear-gradient(135deg, #b66f4d 0%, #7f9670 100%);
+      box-shadow: 0 0 16px rgba(182, 111, 77, 0.38);
+    }
+
+    .brand-title {
+      background: linear-gradient(to right, #f4f0df, #ddb08a);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .brand-subtitle {
+      color: #ddb08a;
+      background: rgba(182, 111, 77, 0.14);
+      border-color: rgba(182, 111, 77, 0.38);
+    }
+
+    .btn-primary,
+    .filter-chip.active,
+    .prompt-filter-btn.active {
+      background: #657b48;
+      border-color: #7f9463;
+      color: #fbf8ec;
+    }
+
+    .hero-banner,
+    .tool-class-card.recommended,
+    .tools-path {
+      background: linear-gradient(135deg, rgba(182, 111, 77, 0.12), rgba(127, 150, 112, 0.10));
+      border-color: rgba(182, 111, 77, 0.40);
+    }
+
+    .vibe-callout,
+    .prompt-lib-header,
+    .components-list,
+    .tool-difficulty,
+    .checklist-container,
+    .stack-note-item,
+    .prompt-card,
+    .notes-toolbar,
+    .notes-tabs,
+    .platform-card,
+    .scratchpad-textarea,
+    .stack-note-item textarea,
+    .prompt-search,
+    .prompt-text-box,
+    .prompt-action-btn,
+    .filter-chip,
+    .prompt-filter-btn,
+    .toast {
+      background-color: var(--bg-secondary);
+      border-color: var(--border-color);
+    }
+
+    .scratchpad-textarea,
+    .stack-note-item textarea,
+    .prompt-search,
+    .prompt-text-box {
+      color: var(--text-main);
+    }
+
+    .scratchpad-textarea:focus,
+    .stack-note-item textarea:focus,
+    .prompt-search:focus {
+      border-color: var(--border-focus);
+      box-shadow: 0 0 0 2px rgba(164, 170, 115, 0.18);
+    }
+
+    .vibe-callout,
+    .vibe-factor,
+    .tools-path,
+    .tool-class-desc,
+    .hero-banner p,
+    .prompt-lib-header p,
+    .prompt-text-box,
+    .advantage-points,
+    .platform-card p {
+      color: var(--text-muted);
+    }
+
+    .stack-title,
+    .tool-class-title,
+    .tools-section-header h2,
+    .prompt-title,
+    .tab-btn.active,
+    .brand-footer .footer-brand-line {
+      color: var(--text-main);
+    }
+
+    .brand-footer,
+    .brand-footer .footer-brand-line strong,
+    .vibe-callout,
+    .vibe-factor strong,
+    .tools-path strong,
+    .section-toggle-btn,
+    .tab-badge,
+    .tool-difficulty .dots,
+    .tool-example-chip,
+    .stack-note-item-header span,
+    .footer-detail-line strong {
+      color: var(--accent-vibe-light);
+    }
+
+    .brand-footer .footer-brand-line strong,
+    .brand-footer .footer-brand-line {
+      background: none;
+      -webkit-text-fill-color: var(--text-main);
+    }
+
+    .resize-handle::after,
+    .resize-handle:hover::after,
+    .resize-handle.dragging::after {
+      background: #71804f;
+    }
+
+    .resize-handle.dragging::after {
+      background: #a6aa73;
+      box-shadow: 0 0 8px rgba(166, 170, 115, 0.42);
+    }
+
+    .badge-purple,
+    .type-baas,
+    .tab-badge,
+    .tool-example-chip {
+      background: rgba(182, 111, 77, 0.16);
+      color: #ddb08a;
+      border-color: rgba(182, 111, 77, 0.32);
+    }
+
+    .badge-sky,
+    .type-scaffold,
+    .badge-slate {
+      background: rgba(127, 156, 152, 0.16);
+      color: #b2c2b7;
+    }
+
+    .badge-green,
+    .type-github,
+    .tool-pros li,
+    .tool-pros li::before {
+      color: #b0c28f;
+    }
+
+    .badge-amber,
+    .type-debug,
+    .tool-cons li,
+    .tool-cons li::before {
+      color: #dfc77b;
+    }
+
+    .type-railway {
+      background: rgba(188, 102, 80, 0.16);
+      color: #dca48d;
+    }
+
+    .btn-danger {
+      color: #dda08d;
+    }
+
+    .btn-danger:hover {
+      background: rgba(188, 102, 80, 0.12);
+      border-color: #bc6650;
+    }
+
+    html.light header { background: rgba(250, 247, 237, 0.94); }
+    html.light .brand-title {
+      background: linear-gradient(to right, #3f4933, #9a5a3c);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    html.light .brand-subtitle {
+      color: #74452f;
+      background: rgba(154, 90, 60, 0.10);
+      border-color: rgba(154, 90, 60, 0.28);
+    }
+    html.light .brand-footer .footer-brand-line strong {
+      -webkit-text-fill-color: #74452f;
+      background: none;
+    }
+    html.light .hero-banner p,
+    html.light .tool-class-desc,
+    html.light .platform-card p,
+    html.light .vibe-callout,
+    html.light .vibe-factor,
+    html.light .tools-path,
+    html.light .prompt-lib-header p,
+    html.light .prompt-text-box,
+    html.light .advantage-points {
+      color: #60634f;
+    }
+    html.light .stack-title,
+    html.light .tool-class-title,
+    html.light .tools-section-header h2,
+    html.light .prompt-title,
+    html.light .tab-btn.active,
+    html.light .brand-footer .footer-brand-line {
+      color: #2e3025;
+    }
+    html.light .vibe-callout,
+    html.light .vibe-factor strong,
+    html.light .tools-path strong,
+    html.light .section-toggle-btn,
+    html.light .tab-badge,
+    html.light .tool-example-chip,
+    html.light .stack-note-item-header span {
+      color: #74452f;
+    }
+    html.light .tool-pros li,
+    html.light .tool-pros li::before { color: #5e7e48; }
+    html.light .tool-cons li,
+    html.light .tool-cons li::before { color: #9b782f; }
+    html.light .badge-purple,
+    html.light .type-baas,
+    html.light .tab-badge,
+    html.light .tool-example-chip {
+      background: rgba(154, 90, 60, 0.10);
+      color: #74452f;
+    }
+    html.light .badge-sky,
+    html.light .type-scaffold,
+    html.light .badge-slate { color: #567775; background: rgba(86, 119, 117, 0.10); }
+    html.light .type-github,
+    html.light .badge-green { color: #5d7447; background: rgba(93, 116, 71, 0.10); }
+    html.light .type-railway { color: #a44f3d; background: rgba(164, 79, 61, 0.10); }
+    html.light .type-debug,
+    html.light .badge-amber { color: #9b782f; background: rgba(155, 120, 47, 0.10); }
+    html.light .filter-chip.active,
+    html.light .filter-chip:hover,
+    html.light .prompt-filter-btn.active,
+    html.light .prompt-filter-btn:hover {
+      background: #657b48;
+      color: #fbf8ec;
+      border-color: #657b48;
+    }
+    html.light .platform-card.gh-card { border-color: rgba(93, 116, 71, 0.42); background: rgba(93, 116, 71, 0.08); }
+    html.light .platform-card.railway-card { border-color: rgba(164, 79, 61, 0.42); background: rgba(164, 79, 61, 0.08); }
+    html.light .setup-card,
+    html.light .install-table-wrap { background: #faf7ed; }
+    html.light .install-command code { background: #ebe4d2; }
+    html.light .copy-command-btn { background: #f2eddf; }
+    html.light .setup-callout { background: rgba(154, 90, 60, 0.08); }
+    html.light .toast { background: #faf7ed; color: #2e3025; border-color: #bdb493; }
+  </style>
+</head>
+<body>
+
+  <!-- Top Header -->
+  <header>
+    <div class="brand">
+      <div class="brand-logo">ai</div>
+      <div>
+        <div class="brand-title">Center for Applied ai</div>
+      </div>
+      <span class="brand-subtitle">Human Centered ai · Vibe Coding Guide</span>
+    </div>
+    <div class="header-actions">
+      <button class="btn" id="themeToggleBtn" title="Toggle dark/light mode" aria-label="Toggle dark or light mode">
+        <span id="themeIcon">🌙</span>
+        <span id="themeLabel">Dark</span>
+      </button>
+      <button class="btn" id="showWorkspaceBtn" title="Show or hide the My Vibe Workspace panel" aria-controls="vibeWorkspace" aria-expanded="true">
+        Show Workspace
+      </button>
+    </div>
+  </header>
+
+  <!-- Split Screen Container -->
+  <div class="app-container">
+
+    <!-- Left Side: Tech Stacks Guide -->
+    <main class="content-pane">
+      <section class="hero-banner">
+        <h1>From Lotus 123 to Vibe Coding 🚀</h1>
+        <p>
+          Vibe coding is the newest stop in a four-decade journey of helping everyday people thrive with technology: describe what you want, watch it appear in the browser, and ship it. You don't need to be a data scientist — you need an <strong>ai Mindset</strong>. Specific tools and platforms will come and go; the durable understanding you build here will keep earning you new <strong>ai superpowers</strong>.
+        </p>
+        <div class="vibe-callout">
+          <strong>The Golden Vibe Rule:</strong> Start with <strong>Frontend-Only</strong> (static HTML/CSS/JS or Vite). You can deploy for $0 on GitHub Pages in 1 click. Graduate to Railway when you need a real database, secret API keys, or persistent logins — and always use ai with <strong>eyes wide open</strong>: know what data your app collects and shares.<br/>
+          <span style="display:inline-block; margin-top:0.4rem;">🧰 <a href="#tools-landscape" style="color:var(--accent-vibe-light); text-decoration:underline;">New to the tools? Start with the tools landscape ↓</a></span>
+        </div>
+      </section>
+
+      <!-- Tools Landscape Overview -->
+      <section class="collapsible-section" id="toolsSection">
+        <div class="tools-section-header collapsible-head" id="tools-landscape" style="display:flex; justify-content:space-between; align-items:flex-start; gap:0.75rem;">
+          <div>
+            <h2>🧰 The Vibe Coding Tools Landscape</h2>
+            <p>
+              Not all AI coding tools work the same way. They roughly fall into four classes, based on <strong>where they run</strong> and <strong>how much control you keep</strong>. Pick whichever fits today — tools will come and go, and switching is easy once your <strong>ai Mindset</strong> is in place.
+            </p>
+          </div>
+          <button class="section-toggle-btn" data-section="toolsSection" aria-expanded="true" title="Collapse the tools landscape">
+            <span class="section-chevron">▾</span> <span class="section-toggle-label">Collapse</span>
+          </button>
+        </div>
+
+        <div class="collapsible-body">
+          <div class="tools-grid">
+
+        <!-- CLASS 1: Hosted Idea-to-App Builders -->
+        <article class="tool-class-card recommended">
+          <div class="tool-class-header">
+            <div class="tool-class-title">
+              <span class="tool-class-icon">🌐</span>
+              Hosted "Idea-to-App" Builders
+            </div>
+            <span class="tool-difficulty">Beginner bar: <span class="dots">●○○○</span></span>
+          </div>
+          <p class="tool-class-desc">
+            Websites where you type what you want and the AI builds <em>and hosts</em> the entire app in your browser. No installation, no GitHub account, no terminal — everything (design, code, database, deploy) happens on their platform. This is the smoothest possible first taste of vibe coding.
+          </p>
+          <div class="tool-examples">
+            <span class="tool-example-chip">Base44</span>
+            <span class="tool-example-chip">Lovable</span>
+            <span class="tool-example-chip">Bolt.new</span>
+            <span class="tool-example-chip">v0 (Vercel)</span>
+            <span class="tool-example-chip">Replit Agent</span>
+          </div>
+          <div class="tool-pros-cons">
+            <ul class="tool-pros">
+              <li>Zero setup — results in minutes</li>
+              <li>Database &amp; login built in</li>
+              <li>Instantly shareable live link</li>
+            </ul>
+            <ul class="tool-cons">
+              <li>Monthly cost / message limits</li>
+              <li>Your code lives on their platform</li>
+              <li>Gets cramped as apps grow</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- CLASS 2: AI-Integrated Code Editors -->
+        <article class="tool-class-card">
+          <div class="tool-class-header">
+            <div class="tool-class-title">
+              <span class="tool-class-icon">🖥️</span>
+              AI-Integrated Code Editors
+            </div>
+            <span class="tool-difficulty">Beginner bar: <span class="dots">●●○○</span></span>
+          </div>
+          <p class="tool-class-desc">
+            A real code editor with AI chat and agent features. An agent can read project files and edit multiple files; depending on the tool and its settings, it may edit directly or ask before acting. Review changes using diffs, Git history, and tests rather than assuming the interface has approved everything for you.
+          </p>
+          <div class="tool-examples">
+            <span class="tool-example-chip"><span class="setup-tool-ref" tabindex="0" title="Listed in Tools Setup for Windows below." data-tooltip="Listed in Tools Setup for Windows below.">VS Code</span> + Copilot</span>
+            <span class="tool-example-chip"><span class="setup-tool-ref" tabindex="0" title="Listed in Tools Setup for Windows below." data-tooltip="Listed in Tools Setup for Windows below.">VS Code</span> + Cline</span>
+            <span class="tool-example-chip">Cursor</span>
+            <span class="tool-example-chip">Windsurf</span>
+          </div>
+          <div class="tool-pros-cons">
+            <ul class="tool-pros">
+              <li>Free tier available (<span class="setup-tool-ref" tabindex="0" title="Listed in Tools Setup for Windows below." data-tooltip="Listed in Tools Setup for Windows below.">VS Code</span>)</li>
+              <li>Review edits with diffs, Git history, and tests</li>
+              <li>Works with your local files &amp; git</li>
+            </ul>
+            <ul class="tool-cons">
+              <li>More concepts to learn</li>
+              <li>You manage project setup yourself</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- CLASS 3: Terminal CLI Agents -->
+        <article class="tool-class-card">
+          <div class="tool-class-header">
+            <div class="tool-class-title">
+              <span class="tool-class-icon">⌨️</span>
+              Terminal CLI Agents
+            </div>
+            <span class="tool-difficulty">Beginner bar: <span class="dots">●●●○</span></span>
+          </div>
+          <p class="tool-class-desc">
+            A command-line (CLI) coding agent works from a terminal, but you can still talk to it in plain language. It can inspect a project, propose a plan, edit files, run tests, and sometimes use other tools. The terminal is where the agent runs; you do not need to memorize shell commands to ask it for help.
+          </p>
+          <div class="tool-examples">
+            <span class="tool-example-chip setup-tool-ref" tabindex="0" title="Listed in Tools Setup for Windows below." data-tooltip="Listed in Tools Setup for Windows below.">Claude Code</span>
+            <span class="tool-example-chip setup-tool-ref" tabindex="0" title="Listed in Tools Setup for Windows below." data-tooltip="Listed in Tools Setup for Windows below.">Pi</span>
+            <span class="tool-example-chip">Codex CLI</span>
+            <span class="tool-example-chip">Gemini CLI</span>
+            <span class="tool-example-chip">GitHub Copilot CLI</span>
+            <span class="tool-example-chip">Aider</span>
+          </div>
+          <div class="tool-pros-cons">
+            <ul class="tool-pros">
+              <li>Clear, text-based instructions and visible project files</li>
+              <li>Can run the same checks you use to verify changes</li>
+              <li>Works well with Git history and review</li>
+            </ul>
+            <ul class="tool-cons">
+              <li>Setup and sign-in vary by agent</li>
+              <li>May run commands or change files; review first</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- CLASS 4: Autonomous / Experimental Agents -->
+        <article class="tool-class-card">
+          <div class="tool-class-header">
+            <div class="tool-class-title">
+              <span class="tool-class-icon">🤖</span>
+              Autonomous &amp; Open-Weight Agents
+            </div>
+            <span class="tool-difficulty">Beginner bar: <span class="dots">●●●●</span></span>
+          </div>
+          <p class="tool-class-desc">
+            Give the agent a goal and it plans and executes mostly on its own — fewer check-ins, more speed, more surprises. This class also includes <strong>open-weight models</strong> (like Hermes from Nous Research) that anyone can download and run themselves, and agent frameworks (like OpenHands) wired around them. Fascinating territory, but best explored once the basics click.
+          </p>
+          <div class="tool-examples">
+            <span class="tool-example-chip">Hermes (open models)</span>
+            <span class="tool-example-chip">OpenHands</span>
+            <span class="tool-example-chip">Devin-style agents</span>
+          </div>
+          <div class="tool-pros-cons">
+            <ul class="tool-pros">
+              <li>Great for experiments &amp; bulk tasks</li>
+              <li>Open models = full control/privacy</li>
+            </ul>
+            <ul class="tool-cons">
+              <li>Less predictable results</li>
+              <li>Setup &amp; hardware knowledge needed</li>
+            </ul>
+          </div>
+        </article>
+
+      </div>
+
+      <!-- Beginner Path Guide -->
+      <div class="tools-path">
+        <strong>🗺️ A flexible beginner path:</strong> start in a chat or hosted builder <em>or</em> work locally with an editor/CLI agent
+        <span class="path-step">Describe → Plan → Build</span> ➔ keep the project in
+        <span class="path-step">GitHub</span> and review changes ➔
+        <span class="path-step">Run and test it</span> ➔ publish to a static host, or choose a backend host when the app needs server-side features.
+        You can start at any step; tools and hosting are choices, not required stages.
+      </div>
+
+      <section class="cli-primer" aria-labelledby="cli-primer-title">
+        <h3 id="cli-primer-title">⌨️ Why text-first CLI coding can be great for beginners</h3>
+        <p>
+          A terminal looks technical, but a coding agent changes the interaction: instead of hunting through menus, describe the outcome you want and ask the agent to explain its steps. Tools such as <span class="setup-tool-ref" tabindex="0" title="Listed in Tools Setup for Windows below." data-tooltip="Listed in Tools Setup for Windows below.">Pi</span>, <span class="setup-tool-ref" tabindex="0" title="Listed in Tools Setup for Windows below." data-tooltip="Listed in Tools Setup for Windows below.">Claude Code</span>, Codex CLI, Gemini CLI, and Copilot CLI can work with a project from the command line. They differ in setup, model access, permissions, and how much they do automatically.
+        </p>
+        <p style="margin-top:0.6rem;">
+          A little machine setup pays off: a terminal, Git, and the runtimes your project needs make it easier to run, test, and keep your work under control. You do not need every tool before starting; the optional <a href="#windowsSetupSection" style="color:var(--accent-vibe-light); text-decoration:underline;">Tools Setup for Windows section</a> below explains a practical starter kit and verification steps.
+        </p>
+        <div class="cli-primer-grid">
+          <div class="cli-primer-step">
+            <strong>1 · Open the right folder</strong>
+            <p>Start the agent in the project you intend it to work on—not your whole home folder. Ask it to inspect the files before changing anything.</p>
+          </div>
+          <div class="cli-primer-step">
+            <strong>2 · Ask for a plan first</strong>
+            <p>Describe one small improvement. Ask which files it would change, how it will check the result, and to wait for your approval before editing.</p>
+          </div>
+          <div class="cli-primer-step">
+            <strong>3 · Check, learn, repeat</strong>
+            <p>Run the app and its checks, look at the changes, then ask for an explanation. Use Git to save a known-good checkpoint before the next task.</p>
+          </div>
+        </div>
+        <div class="cli-example">
+          <strong>Try this as your first instruction:</strong><br/>
+          “First, inspect this project without changing files. Explain what it does and how I can run it. Then propose one small beginner-friendly improvement, list the files you would change, and tell me how we can verify it. Wait for my approval before making changes. Afterward, summarize what changed and any checks that passed or failed.”
+        </div>
+        <p class="cli-safety">
+          <strong>Keep control:</strong> CLI agents can have access to files, the network, and commands on your computer. Read approval prompts; do not blindly approve commands, installs, deletions, deployments, or requests for credentials. Ask what a command does before running it, and check your agent’s permissions and billing settings.
+        </p>
+      </section>
+        </div><!-- /tools collapsible-body -->
+      </section>
+
+      <!-- Windows Coding Environment Setup -->
+      <section class="collapsible-section" id="windowsSetupSection">
+        <div class="tools-section-header collapsible-head" style="display:flex; justify-content:space-between; align-items:flex-start; gap:0.75rem;">
+          <div>
+            <h2>🪟 Tools Setup for Windows</h2>
+            <p>
+              Build a small, reliable Windows toolkit: one terminal, one editor, Git/GitHub, <span class="setup-tool-ref" tabindex="0" title="Listed in Tools Setup for Windows." data-tooltip="Listed in Tools Setup for Windows.">Node.js</span> and <span class="setup-tool-ref" tabindex="0" title="Listed in Tools Setup for Windows." data-tooltip="Listed in Tools Setup for Windows.">Python</span> runtimes, plus an AI coding agent you are comfortable reviewing.
+            </p>
+          </div>
+          <button class="section-toggle-btn" data-section="windowsSetupSection" aria-expanded="true" title="Collapse Windows setup">
+            <span class="section-chevron">▾</span> <span class="section-toggle-label">Collapse</span>
+          </button>
+        </div>
+
+        <div class="collapsible-body">
+          <div class="windows-setup-grid">
+            <article class="setup-card recommended">
+              <h3>🧭 Recommended starting point</h3>
+              <p>Install <span class="setup-tool-ref" tabindex="0" title="Listed in Tools Setup for Windows." data-tooltip="Listed in Tools Setup for Windows.">Windows Terminal</span>, Git, <span class="setup-tool-ref" tabindex="0" title="Listed in Tools Setup for Windows." data-tooltip="Listed in Tools Setup for Windows.">GitHub CLI</span>, <span class="setup-tool-ref" tabindex="0" title="Listed in Tools Setup for Windows." data-tooltip="Listed in Tools Setup for Windows.">Node.js LTS</span>, <span class="setup-tool-ref" tabindex="0" title="Listed in Tools Setup for Windows." data-tooltip="Listed in Tools Setup for Windows.">VS Code</span>, and one terminal agent. Restart the terminal after installation, then verify the tools before building.</p>
+              <div class="setup-callout"><strong>Good beginner flow:</strong> <span class="setup-tool-ref" tabindex="0" title="Listed in Tools Setup for Windows." data-tooltip="Listed in Tools Setup for Windows.">VS Code</span> for editing and review → <span class="setup-tool-ref" tabindex="0" title="Listed in Tools Setup for Windows." data-tooltip="Listed in Tools Setup for Windows.">GitHub CLI</span> for repositories → one AI agent for commands and file changes → GitHub Pages or Railway for publishing.</div>
+            </article>
+
+            <article class="setup-card">
+              <h3>🤖 AI model and agent options</h3>
+              <ul>
+                <li><strong>Arena AI</strong> — compare coding models and prototype ideas.</li>
+                <li><strong>LM Council</strong> — run several frontier models side by side.</li>
+                <li><strong>Z.ai Coding Plan</strong> — coding-focused plan for tools and agents.</li>
+                <li><strong><span class="setup-tool-ref" tabindex="0" title="Listed in Tools Setup for Windows." data-tooltip="Listed in Tools Setup for Windows.">Pi</span></strong> — lightweight, local CLI agent with a configurable model setup.</li>
+                <li><strong><span class="setup-tool-ref" tabindex="0" title="Listed in Tools Setup for Windows." data-tooltip="Listed in Tools Setup for Windows.">Google Antigravity</span></strong> — powerful Google-model workflow; check current model and platform availability.</li>
+              </ul>
+            </article>
+          </div>
+
+          <div class="install-table-wrap">
+            <table class="install-table">
+              <thead>
+                <tr>
+                  <th>Tool</th>
+                  <th>Use it for</th>
+                  <th>Install in CMD or PowerShell</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>PowerShell 7</strong></td>
+                  <td>Modern cross-platform PowerShell runtime for scripts and development tools.</td>
+                  <td><div class="install-command"><code>winget install -e --id Microsoft.PowerShell</code><button class="copy-command-btn" data-copy="winget install -e --id Microsoft.PowerShell" aria-label="Copy PowerShell 7 install command">Copy</button></div></td>
+                </tr>
+                <tr>
+                  <td><strong>Windows Terminal</strong></td>
+                  <td>Modern tabs and panes for VS Code, Git, Python, Node.js, and AI agents.</td>
+                  <td><div class="install-command"><code>winget install -e --id Microsoft.WindowsTerminal</code><button class="copy-command-btn" data-copy="winget install -e --id Microsoft.WindowsTerminal" aria-label="Copy Windows Terminal install command">Copy</button></div></td>
+                </tr>
+                <tr>
+                  <td><strong>Microsoft Intelligent Terminal</strong></td>
+                  <td>Terminal experience with an agent pane for tools such as Pi or Claude Code.</td>
+                  <td><div class="install-command"><code>Install from Microsoft Store</code><button class="copy-command-btn" data-copy="Microsoft Intelligent Terminal" aria-label="Copy Microsoft Intelligent Terminal name">Copy</button></div></td>
+                </tr>
+                <tr>
+                  <td><strong>Git for Windows</strong></td>
+                  <td>Version history, branches, commits, and Git Bash.</td>
+                  <td><div class="install-command"><code>winget install -e --id Git.Git</code><button class="copy-command-btn" data-copy="winget install -e --id Git.Git" aria-label="Copy Git install command">Copy</button></div></td>
+                </tr>
+                <tr>
+                  <td><strong>GitHub CLI</strong></td>
+                  <td>Create repositories, authenticate, manage pull requests, and publish projects.</td>
+                  <td><div class="install-command"><code>winget install -e --id GitHub.cli</code><button class="copy-command-btn" data-copy="winget install -e --id GitHub.cli" aria-label="Copy GitHub CLI install command">Copy</button></div></td>
+                </tr>
+                <tr>
+                  <td><strong>Node.js LTS</strong></td>
+                  <td>JavaScript runtime and npm used by Vite, Hono, and many coding agents.</td>
+                  <td><div class="install-command"><code>winget install -e --id OpenJS.NodeJS.LTS</code><button class="copy-command-btn" data-copy="winget install -e --id OpenJS.NodeJS.LTS" aria-label="Copy Node.js install command">Copy</button></div></td>
+                </tr>
+                <tr>
+                  <td><strong>Python 3.13</strong></td>
+                  <td>Automation, scripting, data work, Flask, FastAPI, and AI integrations.</td>
+                  <td><div class="install-command"><code>winget install -e --id Python.Python.3.13</code><button class="copy-command-btn" data-copy="winget install -e --id Python.Python.3.13" aria-label="Copy Python install command">Copy</button></div></td>
+                </tr>
+                <tr>
+                  <td><strong>Visual Studio Code</strong></td>
+                  <td>Editor with integrated terminal, Git tools, debugging, and extensions.</td>
+                  <td><div class="install-command"><code>winget install -e --id Microsoft.VisualStudioCode</code><button class="copy-command-btn" data-copy="winget install -e --id Microsoft.VisualStudioCode" aria-label="Copy VS Code install command">Copy</button></div></td>
+                </tr>
+                <tr>
+                  <td><strong>Pi Coding Agent</strong></td>
+                  <td>Lightweight terminal AI coding agent after Node.js is installed.</td>
+                  <td><div class="install-command"><code>npm install -g --ignore-scripts @earendil-works/pi-coding-agent</code><button class="copy-command-btn" data-copy="npm install -g --ignore-scripts @earendil-works/pi-coding-agent" aria-label="Copy Pi install command">Copy</button></div></td>
+                </tr>
+                <tr>
+                  <td><strong>Claude Code</strong></td>
+                  <td>Terminal coding agent for project work and multi-file changes.</td>
+                  <td><div class="install-command"><code>winget install -e --id Anthropic.ClaudeCode</code><button class="copy-command-btn" data-copy="winget install -e --id Anthropic.ClaudeCode" aria-label="Copy Claude Code install command">Copy</button></div></td>
+                </tr>
+                <tr>
+                  <td><strong>Google Antigravity CLI</strong></td>
+                  <td>Google-model coding workflow for Windows. Availability and supported models may change.</td>
+                  <td><div class="install-command"><code>irm https://antigravity.google/cli/install.ps1 | iex</code><button class="copy-command-btn" data-copy="irm https://antigravity.google/cli/install.ps1 | iex" aria-label="Copy Antigravity install command">Copy</button></div></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="setup-callout">
+            <strong>PowerShell 7:</strong> Windows ships with Windows PowerShell 5.1 on many PCs. If you want a modern PowerShell runtime, install and use <code>PowerShell 7</code>, then open <code>pwsh</code> from Windows Terminal. Prefer PowerShell 7 for current scripts; keep 5.1 available for Windows compatibility.
+          </div>
+
+          <div class="setup-callout">
+            <strong>Verify and connect GitHub:</strong>
+            <code>git --version</code> · <code>node --version</code> · <code>npm --version</code> · <code>python --version</code> · <code>gh --version</code><br/>
+            Then run <code>gh auth login</code>, choose GitHub.com, HTTPS, and browser authentication.
+          </div>
+
+          <div class="setup-callout">
+            <strong>Before installing an agent:</strong> review account, billing, model access, and privacy settings. Never place API keys in public frontend code or commit a <code>.env</code> file to GitHub.
+          </div>
+        </div>
+      </section>
+
+      <!-- Solution Types Overview -->
+      <section class="collapsible-section" id="solutionsSection">
+        <div class="tools-section-header collapsible-head" style="display:flex; justify-content:space-between; align-items:flex-start; gap:0.75rem;">
+          <div>
+            <h2>🚀 Hosting-Ready Solution Stacks</h2>
+            <p>
+              Six beginner-tested stacks, each mapped to where it shines — <strong>GitHub Pages</strong> for free static hosting or <strong>Railway</strong> for backends, databases, and secret keys. Pick one and earn your first vibe coding <strong>ai superpower</strong>.
+            </p>
+            <div class="filter-label" style="margin-top:0.8rem;">Filter Solutions by Type</div>
+            <div class="filters-bar">
+              <button class="filter-chip active" data-filter="all" aria-pressed="true">All Stacks (6)</button>
+              <button class="filter-chip" data-filter="frontend" aria-pressed="false">🎨 Frontend-Only (Easiest)</button>
+              <button class="filter-chip" data-filter="gh-pages" aria-pressed="false">🐙 GitHub Pages Ready</button>
+              <button class="filter-chip" data-filter="railway" aria-pressed="false">🚂 Railway Friendly</button>
+              <button class="filter-chip" data-filter="fullstack" aria-pressed="false">⚡ Full-Stack Simple</button>
+            </div>
+          </div>
+          <button class="section-toggle-btn" data-section="solutionsSection" aria-expanded="true" title="Collapse the solution stacks">
+            <span class="section-chevron">▾</span> <span class="section-toggle-label">Collapse</span>
+          </button>
+        </div>
+
+        <div class="collapsible-body">
+        <!-- Tech Stack Cards -->
+        <div class="stack-cards-grid">
+
+        <!-- STACK 1: Vanilla HTML + Tailwind CDN + LocalStorage -->
+        <article class="stack-card" data-category="frontend gh-pages railway" data-id="vanilla-html">
+          <div class="stack-header">
+            <div>
+              <div class="stack-title-group">
+                <span class="stack-badge-rank badge-purple">👑 Peak Vibe Coding</span>
+                <span class="stack-platform-tag gh">GitHub Pages: Free</span>
+                <span class="stack-platform-tag railway">Railway: Static</span>
+              </div>
+              <h2 class="stack-title">1. Single-File HTML + Tailwind CDN + JS (No Build Step)</h2>
+              <p class="stack-subtitle">Just one <code>index.html</code> file. No npm, no webpack, no terminal commands required.</p>
+            </div>
+            <button class="quick-note-btn" onclick="focusStackNote('vanilla')">
+              ✏️ Add Note
+            </button>
+          </div>
+
+          <div class="vibe-factor">
+            <strong>Why it's peak vibe:</strong> You can literally prompt an AI: <em>"Build me a workout tracker in a single HTML file with Tailwind styling and localStorage"</em>, double-click the file to test, and push it directly to GitHub.
+          </div>
+
+          <div class="components-list">
+            <div class="component-item">
+              <strong>UI Markup</strong>
+              <span>Plain HTML5</span>
+            </div>
+            <div class="component-item">
+              <strong>Styling</strong>
+              <span>Tailwind via <code>&lt;script src="..."&gt;</code></span>
+            </div>
+            <div class="component-item">
+              <strong>Interactivity</strong>
+              <span>Vanilla JS or Alpine.js CDN</span>
+            </div>
+            <div class="component-item">
+              <strong>Storage / Data</strong>
+              <span>Browser <code>localStorage</code></span>
+            </div>
+          </div>
+
+          <div class="platform-advantage">
+            <h4>Hosting Walkthrough</h4>
+            <ul class="advantage-points">
+              <li><strong>GitHub Pages:</strong> Commit <code>index.html</code> to repo ➔ Settings ➔ Pages ➔ Select branch ➔ Done! Live on the internet in 30 seconds for $0.</li>
+              <li><strong>Railway:</strong> Drag and drop repo, Railway detects static file and provides instant HTTPS URL.</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- STACK 2: Vite + React / Vanilla + Tailwind -->
+        <article class="stack-card" data-category="frontend gh-pages railway" data-id="vite-frontend">
+          <div class="stack-header">
+            <div>
+              <div class="stack-title-group">
+                <span class="stack-badge-rank badge-sky">🔥 Modern Standard</span>
+                <span class="stack-platform-tag gh">GitHub Pages</span>
+                <span class="stack-platform-tag railway">Railway Nixpacks</span>
+              </div>
+              <h2 class="stack-title">2. Vite + Vanilla JS / React + Tailwind</h2>
+              <p class="stack-subtitle">Lightning-fast hot reload, easy AI component copying (shadcn/ui style), output is pure static HTML/CSS/JS</p>
+            </div>
+            <button class="quick-note-btn" onclick="focusStackNote('vite')">
+              ✏️ Add Note
+            </button>
+          </div>
+
+          <div class="vibe-factor">
+            <strong>Why it vibes:</strong> Run <code>npm create vite@latest</code>, tell AI to write components. AI models know React + Tailwind better than any other stack in the world.
+          </div>
+
+          <div class="components-list">
+            <div class="component-item">
+              <strong>Build Tool</strong>
+              <span>Vite (Instant dev server)</span>
+            </div>
+            <div class="component-item">
+              <strong>Framework</strong>
+              <span>React or Vanilla JS</span>
+            </div>
+            <div class="component-item">
+              <strong>Styling</strong>
+              <span>Tailwind CSS</span>
+            </div>
+            <div class="component-item">
+              <strong>Output</strong>
+              <span>Static <code>dist/</code> folder</span>
+            </div>
+          </div>
+
+          <div class="platform-advantage">
+            <h4>Hosting Walkthrough</h4>
+            <ul class="advantage-points">
+              <li><strong>GitHub Pages:</strong> Use a simple 4-line GitHub Action to auto-build and deploy your <code>dist/</code> folder on every git push.</li>
+              <li><strong>Railway:</strong> Railway's Nixpacks automatically runs <code>npm run build</code> and serves the static output with zero configuration.</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- STACK 3: Astro (Content & Interactive Islands) -->
+        <article class="stack-card" data-category="frontend gh-pages railway" data-id="astro-frontend">
+          <div class="stack-header">
+            <div>
+              <div class="stack-title-group">
+                <span class="stack-badge-rank badge-purple">🌟 Clean HTML First</span>
+                <span class="stack-platform-tag gh">GitHub Pages: Perfect</span>
+                <span class="stack-platform-tag railway">Railway: Static</span>
+              </div>
+              <h2 class="stack-title">3. Astro (Zero JS by default + Markdown)</h2>
+              <p class="stack-subtitle">Feels like writing pure HTML with supercharged template components and markdown support</p>
+            </div>
+            <button class="quick-note-btn" onclick="focusStackNote('astro')">
+              ✏️ Add Note
+            </button>
+          </div>
+
+          <div class="vibe-factor">
+            <strong>Why it vibes:</strong> If you're building a portfolio, documentation, blog, or showcase site, Astro outputs pure, blazing-fast HTML with zero JavaScript by default.
+          </div>
+
+          <div class="components-list">
+            <div class="component-item">
+              <strong>Framework</strong>
+              <span>Astro (<code>.astro</code> files)</span>
+            </div>
+            <div class="component-item">
+              <strong>Interactivity</strong>
+              <span>Optional React/Vue island when needed</span>
+            </div>
+            <div class="component-item">
+              <strong>Styling</strong>
+              <span>Tailwind or Scoped CSS</span>
+            </div>
+            <div class="component-item">
+              <strong>Data Source</strong>
+              <span>Local Markdown or Content Collections</span>
+            </div>
+          </div>
+
+          <div class="platform-advantage">
+            <h4>Hosting Walkthrough</h4>
+            <ul class="advantage-points">
+              <li>Has an official <code>@astrojs/github-pages</code> deploy guide that works out of the box.</li>
+              <li>Runs seamlessly on Railway with static asset caching.</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- STACK 4: Frontend + Supabase / PocketBase (Backend as a Service) -->
+        <article class="stack-card" data-category="frontend fullstack gh-pages railway" data-id="supabase-baas">
+          <div class="stack-header">
+            <div>
+              <div class="stack-title-group">
+                <span class="stack-badge-rank badge-green">💡 Cheat-Code Backend</span>
+                <span class="stack-platform-tag gh">Frontend on GH Pages</span>
+                <span class="stack-platform-tag railway">Backend on Railway</span>
+              </div>
+              <h2 class="stack-title">4. Static Frontend + PocketBase or Supabase</h2>
+              <p class="stack-subtitle">Host your frontend for free on GitHub Pages, connect to an instant backend with auth & database</p>
+            </div>
+            <button class="quick-note-btn" onclick="focusStackNote('pocketbase')">
+              ✏️ Add Note
+            </button>
+          </div>
+
+          <div class="vibe-factor">
+            <strong>Why it vibes:</strong> You don't have to write backend code, API routes, or database queries. You get user logins, file uploads, and a database through a simple JS SDK (<code>pocketbase.collection('posts').getList()</code>).
+          </div>
+
+          <div class="components-list">
+            <div class="component-item">
+              <strong>Frontend</strong>
+              <span>HTML+JS or Vite React (on GitHub Pages)</span>
+            </div>
+            <div class="component-item">
+              <strong>Backend</strong>
+              <span><a href="https://pocketbase.io" target="_blank" style="color:var(--accent-blue);text-decoration:none;">PocketBase</a> (Single file on Railway) or Supabase</span>
+            </div>
+            <div class="component-item">
+              <strong>Auth & DB</strong>
+              <span>Built-in Admin UI + SQLite/Postgres</span>
+            </div>
+            <div class="component-item">
+              <strong>Connection</strong>
+              <span>PocketBase JS SDK via CDN or npm</span>
+            </div>
+          </div>
+
+          <div class="platform-advantage">
+            <h4>Hosting Walkthrough</h4>
+            <ul class="advantage-points">
+              <li><strong>Railway:</strong> Deploy PocketBase with 1 click using the official Railway template. Attach a $0.50 volume for the SQLite file.</li>
+              <li><strong>GitHub Pages:</strong> Hosts your frontend for free with unlimited bandwidth.</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- STACK 5: Simple Full-Stack: Node.js / Hono + HTMX -->
+        <article class="stack-card" data-category="fullstack railway" data-id="hono-simple">
+          <div class="stack-header">
+            <div>
+              <div class="stack-title-group">
+                <span class="stack-badge-rank badge-amber">⚡ Simple Full-Stack</span>
+                <span class="stack-platform-tag railway">Railway 1-Click</span>
+              </div>
+              <h2 class="stack-title">5. Hono (TypeScript/Node) + HTMX</h2>
+              <p class="stack-subtitle">One <code>index.ts</code> file does everything: routes, HTML rendering, and data handling</p>
+            </div>
+            <button class="quick-note-btn" onclick="focusStackNote('hono')">
+              ✏️ Add Note
+            </button>
+          </div>
+
+          <div class="vibe-factor">
+            <strong>Why it vibes (Simplified for Beginners):</strong> Unlike complex frameworks with dozens of folders, Hono fits in a single file: <code>app.get('/', c => c.html('&lt;h1&gt;Hello&lt;/h1&gt;'))</code>. It is fast, lightweight, and teaches you web basics effortlessly.
+          </div>
+
+          <div class="components-list">
+            <div class="component-item">
+              <strong>Server</strong>
+              <span>Hono on <span class="setup-tool-ref" tabindex="0" title="Listed in the Tools Setup for Windows section." data-tooltip="Listed in the Tools Setup for Windows section.">Node.js</span> / Bun</span>
+            </div>
+            <div class="component-item">
+              <strong>HTML Engine</strong>
+              <span>Hono <code>html</code> tagged literals</span>
+            </div>
+            <div class="component-item">
+              <strong>Client Interactivity</strong>
+              <span>HTMX (No JS writing required)</span>
+            </div>
+            <div class="component-item">
+              <strong>Database</strong>
+              <span>SQLite or Railway Postgres</span>
+            </div>
+          </div>
+
+          <div class="platform-advantage">
+            <h4>Railway Advantage</h4>
+            <ul class="advantage-points">
+              <li>Listens to <code>process.env.PORT</code> automatically.</li>
+              <li>Nixpacks detects <code>package.json</code> and deploys with zero configuration.</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- STACK 6: Python + Flask or FastAPI + HTMX -->
+        <article class="stack-card" data-category="fullstack railway" data-id="python-flask">
+          <div class="stack-header">
+            <div>
+              <div class="stack-title-group">
+                <span class="stack-badge-rank badge-slate">🐍 Beginner Friendly <span class="setup-tool-ref" tabindex="0" title="Listed in the Tools Setup for Windows section." data-tooltip="Listed in the Tools Setup for Windows section.">Python</span></span>
+                <span class="stack-platform-tag railway">Railway 1-Click</span>
+              </div>
+              <h2 class="stack-title">6. <span class="setup-tool-ref" tabindex="0" title="Listed in the Tools Setup for Windows section." data-tooltip="Listed in the Tools Setup for Windows section.">Python</span> + Flask / FastAPI + HTMX</h2>
+              <p class="stack-subtitle">Simpler than Django, great if you like Python, easy to pair with AI APIs</p>
+            </div>
+            <button class="quick-note-btn" onclick="focusStackNote('flask')">
+              ✏️ Add Note
+            </button>
+          </div>
+
+          <div class="vibe-factor">
+            <strong>Why it vibes:</strong> If you are building AI wrapper apps or tools that call OpenAI/Gemini/Anthropic APIs, <span class="setup-tool-ref" tabindex="0" title="Listed in the Tools Setup for Windows section." data-tooltip="Listed in the Tools Setup for Windows section.">Python</span> has the best library support. Flask is 10x easier to learn than Django for a beginner.
+          </div>
+
+          <div class="components-list">
+            <div class="component-item">
+              <strong>Backend</strong>
+              <span>Flask or FastAPI (5-10 lines of code)</span>
+            </div>
+            <div class="component-item">
+              <strong>Templates</strong>
+              <span>Jinja2 (HTML with {{ variables }})</span>
+            </div>
+            <div class="component-item">
+              <strong>Interactivity</strong>
+              <span>HTMX</span>
+            </div>
+            <div class="component-item">
+              <strong>Deploy File</strong>
+              <span><code>app.py</code> + <code>requirements.txt</code></span>
+            </div>
+          </div>
+
+          <div class="platform-advantage">
+            <h4>Railway Advantage</h4>
+            <ul class="advantage-points">
+              <li>Railway auto-provisions Python when it sees <code>requirements.txt</code>.</li>
+              <li>Add <code>gunicorn app:app</code> in Railway start command and you are live.</li>
+            </ul>
+          </div>
+        </article>
+
+      </div>
+
+      <!-- Platform Comparison Guide -->
+      <section class="comparison-grid">
+        <div class="platform-card gh-card">
+          <h3>🐙 When to pick GitHub Pages</h3>
+          <p>
+            • <strong>100% Free Forever:</strong> No surprise bills, no credit card required.<br/>
+            • <strong>Frontend-Only / Static:</strong> HTML, CSS, JavaScript, images, audio, client-side games, tools that store data in <code>localStorage</code>.<br/>
+            • <strong>Vibe Workflow:</strong> Push to GitHub repo ➔ live on <code>username.github.io/repo</code> instantly.
+          </p>
+        </div>
+
+        <div class="platform-card railway-card">
+          <h3>🚂 When to pick Railway</h3>
+          <p>
+            • <strong>Backend & Database:</strong> Need <span class="setup-tool-ref" tabindex="0" title="Listed in the Tools Setup for Windows section above." data-tooltip="Listed in the Tools Setup for Windows section above.">Python</span>, <span class="setup-tool-ref" tabindex="0" title="Listed in the Tools Setup for Windows section above." data-tooltip="Listed in the Tools Setup for Windows section above.">Node.js</span>, Go, or a persistent database (Postgres, SQLite volume, Redis).<br/>
+            • <strong>Secret API Keys:</strong> Storing OpenAI/Stripe API keys safely without leaking them in browser JavaScript.<br/>
+            • <strong>Free Trial / Low Cost:</strong> Usage-based billing (often &lt;$1/mo for small vibe projects).
+          </p>
+        </div>
+      </section>
+      </div><!-- /solutions collapsible-body -->
+      </section><!-- /solutionsSection -->
+
+      <!-- Brand Footer -->
+      <footer class="brand-footer">
+        <div class="footer-brand-line">🧭 <strong>Center for Applied ai</strong> · Human Centered ai · Park City, Utah &amp; Seattle, Washington</div>
+        <div class="footer-detail-line">
+          <span><strong>Training:</strong> Foundations of ai · ai Chatbots &amp; Agents · ai Prompting</span>
+          <span class="footer-sep">|</span>
+          <span><strong>Coaching:</strong> ai Strategy · Safe &amp; Ethical ai · ai &amp; Leadership</span>
+        </div>
+        <div class="footer-quote">"From Lotus 123 to Vibe Coding — helping people thrive in the digital world for decades." Free &amp; discounted services for qualifying nonprofits.</div>
+      </footer>
+    </main>
+
+    <div class="resize-handle" id="resizeHandle" title="Drag to resize the workspace panel" role="separator" aria-orientation="vertical" aria-label="Resize workspace panel" aria-valuemin="280" aria-valuemax="700" tabindex="0"></div>
+
+    <!-- Right Side: Persistent Local Notes & Checklist -->
+    <aside class="notes-pane" id="vibeWorkspace" aria-label="My Vibe Workspace">
+      <div class="notes-toolbar">
+        <div class="notes-title-group">
+          <h2>📝 My Vibe Workspace</h2>
+          <div class="save-indicator" role="status" aria-live="polite">
+            <span class="save-pulse"></span>
+            <span id="saveStatus">Saved</span>
+          </div>
+        </div>
+        <div class="workspace-actions">
+          <button class="btn" id="exportBtn" title="Export all notes as Markdown" aria-label="Export all notes as Markdown">📥</button>
+          <button class="btn btn-danger" id="clearNotesBtn" title="Clear all saved notes" aria-label="Clear all saved notes">🗑️</button>
+          <button class="btn" id="workspaceToggleBtn" title="Hide workspace — your notes stay saved" aria-label="Hide workspace">◀</button>
+        </div>
+      </div>
+
+      <!-- Notes Tabs -->
+      <div class="notes-tabs" role="tablist" aria-label="Workspace sections">
+        <button class="tab-btn active" data-tab="prompts" id="tab-prompts" role="tab" aria-selected="true" aria-controls="promptsTab">
+          ✨ Vibe Prompts <span class="tab-badge">New</span>
+        </button>
+        <button class="tab-btn" data-tab="scratchpad" id="tab-scratchpad" role="tab" aria-selected="false" aria-controls="scratchpadTab">Scratchpad</button>
+        <button class="tab-btn" data-tab="stackNotes" id="tab-stackNotes" role="tab" aria-selected="false" aria-controls="stackNotesTab">Stack Ideas</button>
+        <button class="tab-btn" data-tab="checklist" id="tab-checklist" role="tab" aria-selected="false" aria-controls="checklistTab">Vibe Checklist</button>
+      </div>
+
+      <!-- Tab Content Area -->
+      <div class="notes-editor-container">
+
+        <!-- Tab 0: NEW Prompt Library -->
+        <div id="promptsTab" class="tab-content" role="tabpanel" aria-labelledby="tab-prompts" style="display: flex; flex-direction: column;">
+          <div class="prompt-lib-header">
+            <p>
+              <strong>ai Prompting, applied:</strong> good prompts are the heart of vibe coding. Copy these into your AI coding assistant (Cursor, Windsurf, <span class="setup-tool-ref" tabindex="0" title="Listed in the Tools Setup for Windows section." data-tooltip="Listed in the Tools Setup for Windows section.">Claude Code</span>, ChatGPT, or ZCode) when incorporating GitHub, Railway, or Backend services — then tweak the bracketed parts to make them yours.
+            </p>
+            <div class="prompt-filters">
+            <button class="prompt-filter-btn active" data-pfilter="all" aria-pressed="true">All (8)</button>
+            <button class="prompt-filter-btn" data-pfilter="github" aria-pressed="false">🐙 GitHub Pages</button>
+            <button class="prompt-filter-btn" data-pfilter="railway" aria-pressed="false">🚂 Railway</button>
+            <button class="prompt-filter-btn" data-pfilter="baas" aria-pressed="false">⚡ PocketBase/DB</button>
+            <button class="prompt-filter-btn" data-pfilter="security" aria-pressed="false">🔒 API Keys</button>
+            </div>
+            <input class="prompt-search" id="promptSearch" type="search" placeholder="Search prompts..." aria-label="Search prompt library" />
+          </div>
+
+          <div class="prompts-container" id="promptsList">
+            <!-- Prompts rendered dynamically via JS -->
+          </div>
+        </div>
+
+        <!-- Tab 1: Scratchpad -->
+        <div id="scratchpadTab" class="tab-content" role="tabpanel" aria-labelledby="tab-scratchpad" style="display: none; flex-direction: column;">
+          <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.5rem;">
+            Quick notes, prompt ideas, or links to repos. Synced locally in your browser.
+          </p>
+          <textarea id="mainScratchpad" class="scratchpad-textarea mono" placeholder="What vibe app am I building today?
+e.g.
+- Idea: Daily habit tracker with funny confetti animations.
+- Plan: Start with Stack #1 (Single HTML file + Tailwind CDN + localStorage).
+- Deploy: Push to GitHub Pages so my friends can use it immediately!
+- Future: If people like it, add PocketBase for user accounts."></textarea>
+        </div>
+
+        <!-- Tab 2: Per Stack Notes -->
+        <div id="stackNotesTab" class="tab-content" role="tabpanel" aria-labelledby="tab-stackNotes" style="display: none;">
+          <div class="stack-notes-list">
+            <div class="stack-note-item" id="note-vanilla-box">
+              <div class="stack-note-item-header">
+                <span>1. Single HTML + Tailwind CDN</span>
+              </div>
+              <textarea id="note-vanilla" placeholder="Notes or prompt recipes for single-file HTML..."></textarea>
+            </div>
+
+            <div class="stack-note-item" id="note-vite-box">
+              <div class="stack-note-item-header">
+                <span>2. Vite + React / JS</span>
+              </div>
+              <textarea id="note-vite" placeholder="Notes on Vite packages, shadcn/ui components..."></textarea>
+            </div>
+
+            <div class="stack-note-item" id="note-astro-box">
+              <div class="stack-note-item-header">
+                <span>3. Astro Static</span>
+              </div>
+              <textarea id="note-astro" placeholder="Notes on Astro content & markdown setup..."></textarea>
+            </div>
+
+            <div class="stack-note-item" id="note-pocketbase-box">
+              <div class="stack-note-item-header">
+                <span>4. PocketBase / Supabase Backend</span>
+              </div>
+              <textarea id="note-pocketbase" placeholder="Notes on auth, tables, and Railway volume setup..."></textarea>
+            </div>
+
+            <div class="stack-note-item" id="note-hono-box">
+              <div class="stack-note-item-header">
+                <span>5. Hono + HTMX Full-Stack</span>
+              </div>
+              <textarea id="note-hono" placeholder="Notes on Hono server routes..."></textarea>
+            </div>
+
+            <div class="stack-note-item" id="note-flask-box">
+              <div class="stack-note-item-header">
+                <span>6. Flask / FastAPI Python</span>
+              </div>
+              <textarea id="note-flask" placeholder="Notes on Python scripts and API keys..."></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 3: Interactive Checklist -->
+        <div id="checklistTab" class="tab-content" role="tabpanel" aria-labelledby="tab-checklist" style="display: none;">
+          <div class="checklist-container">
+            <div class="checklist-title">
+              <span>Vibe Coder's Launch Checklist</span>
+              <button class="btn" style="font-size:0.7rem; padding: 0.2rem 0.5rem;" onclick="resetChecklist()" aria-label="Reset checklist to defaults">Reset</button>
+            </div>
+            <ul class="checklist-items" id="checklist">
+              <!-- Dynamically rendered checklist items -->
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </aside>
+
+  </div>
+
+  <!-- Notification Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true">
+    <span id="toastMsg">Saved!</span>
+  </div>
+
+  <script>
+    // ========================================================
+    // PROMPT LIBRARY DATA (Organized by Type & Utility)
+    // ========================================================
+    const promptLibrary = [
+      {
+        id: 'gh-pages-action',
+        type: 'github',
+        badge: 'GitHub Pages',
+        badgeClass: 'type-github',
+        utility: 'Deployment Automation',
+        title: 'Auto-deploy Vite project to GitHub Pages via Action',
+        prompt: `I have a Vite frontend project and want to host it for free on GitHub Pages. Please provide:
+1. The exact .github/workflows/deploy.yml file needed to build and deploy the dist folder.
+2. What base: './' change I need in vite.config.js so assets load with relative paths.
+3. Step-by-step instructions on what to click in GitHub repo Settings > Pages.`
+      },
+      {
+        id: 'single-file-prototype',
+        type: 'github',
+        badge: 'Frontend Zero-Build',
+        badgeClass: 'type-scaffold',
+        utility: 'Rapid Prototyping',
+        title: 'Single-file HTML app with Tailwind CDN + LocalStorage',
+        prompt: `Please build a [describe your idea, e.g. habit tracker / bookmark manager] in a single, self-contained index.html file.
+Requirements:
+- Use Tailwind CSS via CDN script so it looks modern with clean dark mode.
+- Use plain vanilla JavaScript (no npm, no build tools).
+- Persist all user data and changes in browser localStorage.
+- Make it mobile-friendly with responsive flex/grid layout.`
+      },
+      {
+        id: 'railway-pocketbase',
+        type: 'baas',
+        badge: 'PocketBase / BaaS',
+        badgeClass: 'type-baas',
+        utility: 'Zero-Code Backend',
+        title: 'Connect frontend to PocketBase on Railway for Auth/Data',
+        prompt: `I am running PocketBase on Railway at https://my-pocketbase.up.railway.app.
+Please write the client-side JavaScript code to:
+1. Connect using the pocketbase JS SDK via CDN.
+2. Sign up and log in a user with email and password.
+3. Create and fetch records from a 'tasks' collection that belongs to the logged-in user.`
+      },
+      {
+        id: 'railway-node-hono',
+        type: 'railway',
+        badge: 'Railway Backend',
+        badgeClass: 'type-railway',
+        utility: 'Single-File Full-Stack',
+        title: 'Minimal Hono Node.js server configured for Railway $PORT',
+        prompt: `Write a minimal single-file Hono TypeScript/Node app designed for deployment on Railway:
+- Listen on host 0.0.0.0 and port process.env.PORT || 3000.
+- Provide a GET / endpoint returning server-rendered HTML with HTMX.
+- Provide a POST /api/items endpoint that receives a form input and returns an HTML list element.
+- Include the exact package.json with scripts: { "build": "...", "start": "..." }.`
+      },
+      {
+        id: 'railway-python-flask',
+        type: 'railway',
+        badge: 'Railway Python',
+        badgeClass: 'type-railway',
+        utility: 'AI Wrapper API',
+        title: 'Minimal Python Flask backend for Railway with env vars',
+        prompt: `Create a simple, beginner-friendly Flask backend for Railway:
+- app.py that reads os.environ.get("PORT", 8080) and runs with gunicorn.
+- A POST /generate endpoint that securely uses an OPENAI_API_KEY from environment variables to query the OpenAI API.
+- What requirements.txt file do I need for Railway's Nixpacks to automatically detect Python?`
+      },
+      {
+        id: 'secure-api-proxy',
+        type: 'security',
+        badge: 'Security / Keys',
+        badgeClass: 'type-debug',
+        utility: 'Protecting Secret Keys',
+        title: 'Safe API Key Proxy (Avoid leaking keys in frontend)',
+        prompt: `I have a static frontend hosted on GitHub Pages, but I want to call an AI API that requires a paid secret API key.
+Show me how to build a tiny 15-line backend proxy on Railway that holds the SECRET_KEY securely, and explain how my GitHub Pages frontend calls this proxy without exposing my key to users.`
+      },
+      {
+        id: 'sqlite-volume-railway',
+        type: 'railway',
+        badge: 'Railway Storage',
+        badgeClass: 'type-railway',
+        utility: 'Data Persistence',
+        title: 'Persist SQLite database across Railway redeploys',
+        prompt: `I want to use SQLite with my Railway application so I don't have to pay for a big PostgreSQL instance.
+1. Where should my app store the .db file (e.g. /app/data/app.db)?
+2. How do I configure a Railway Volume mount in the Railway dashboard?
+3. What code check should I include to ensure the directory exists on startup?`
+      },
+      {
+        id: 'troubleshoot-cors',
+        type: 'security',
+        badge: 'Troubleshooting',
+        badgeClass: 'type-debug',
+        utility: 'CORS & Connectivity',
+        title: 'Fix CORS error between GitHub Pages & Railway Backend',
+        prompt: `My frontend on GitHub Pages (https://myuser.github.io/myapp) is trying to fetch data from my Railway backend (https://myapp.up.railway.app), but the browser console says: "Access to fetch has been blocked by CORS policy".
+Please provide:
+1. The exact CORS middleware code to add to my backend (Node/Hono, Express, or Python Flask) allowing my GitHub Pages origin.
+2. How to support both localhost for development and my GitHub Pages URL in production.`
+      }
+    ];
+
+    // ========================================================
+    // COLLAPSIBLE WORKSPACE + SECTIONS (persisted in localStorage)
+    // ========================================================
+    const STORAGE_KEY_UI = 'vibe_coding_ui_collapse_v1';
+
+    function storageGet(key) {
+      try {
+        return localStorage.getItem(key);
+      } catch (error) {
+        console.error('Unable to read browser storage:', error);
+        return null;
+      }
+    }
+
+    function storageSet(key, value) {
+      try {
+        localStorage.setItem(key, value);
+        return true;
+      } catch (error) {
+        console.error('Unable to save browser storage:', error);
+        if (typeof saveStatus !== 'undefined' && saveStatus) {
+          saveStatus.textContent = 'Unable to save locally';
+        }
+        return false;
+      }
+    }
+
+    function storageRemove(key) {
+      try {
+        localStorage.removeItem(key);
+        return true;
+      } catch (error) {
+        console.error('Unable to remove browser storage:', error);
+        return false;
+      }
+    }
+
+    function getUiState() {
+      try {
+        return JSON.parse(storageGet(STORAGE_KEY_UI) || '{}');
+      } catch {
+        return {};
+      }
+    }
+
+    function saveUiState(state) {
+      storageSet(STORAGE_KEY_UI, JSON.stringify(state));
+    }
+
+    const appContainer = document.querySelector('.app-container');
+    const workspaceToggleBtn = document.getElementById('workspaceToggleBtn');
+    const showWorkspaceBtn = document.getElementById('showWorkspaceBtn');
+
+    function setWorkspaceHidden(hidden) {
+      if (!appContainer) return;
+      appContainer.classList.toggle('workspace-hidden', hidden);
+      if (showWorkspaceBtn) {
+        showWorkspaceBtn.textContent = hidden ? 'Show Workspace' : 'Hide Workspace';
+        showWorkspaceBtn.setAttribute('aria-expanded', String(!hidden));
+        showWorkspaceBtn.title = hidden
+          ? 'Open the My Vibe Workspace panel'
+          : 'Close the My Vibe Workspace panel';
+      }
+      const uiState = getUiState();
+      uiState.workspaceHidden = hidden;
+      saveUiState(uiState);
+      if (!hidden && window.matchMedia('(max-width: 1024px)').matches) {
+        requestAnimationFrame(() => {
+          document.getElementById('vibeWorkspace')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      }
+    }
+
+    if (workspaceToggleBtn) {
+      workspaceToggleBtn.addEventListener('click', () => {
+        setWorkspaceHidden(true);
+      });
+    }
+
+    if (showWorkspaceBtn) {
+      showWorkspaceBtn.addEventListener('click', () => {
+        setWorkspaceHidden(!appContainer.classList.contains('workspace-hidden'));
+      });
+    }
+
+    // ========================================================
+    // DARK/LIGHT MODE TOGGLE (persisted)
+    // ========================================================
+    const themeToggleBtn = document.getElementById('themeToggleBtn');
+    const themeIcon = document.getElementById('themeIcon');
+    const themeLabel = document.getElementById('themeLabel');
+    const STORAGE_KEY_THEME = 'vibe_coding_theme_v1';
+
+    function setTheme(dark) {
+      document.documentElement.classList.toggle('light', !dark);
+      document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#1b1d16' : '#f2eddf');
+      if (themeIcon) themeIcon.textContent = dark ? '🌙' : '☀️';
+      if (themeLabel) themeLabel.textContent = dark ? 'Dark' : 'Light';
+      if (themeToggleBtn) themeToggleBtn.title = dark ? 'Switch to light mode' : 'Switch to dark mode';
+      const uiState = getUiState();
+      uiState.themeDark = dark;
+      saveUiState(uiState);
+    }
+
+    if (themeToggleBtn) {
+      themeToggleBtn.addEventListener('click', () => {
+        const currentlyDark = !document.documentElement.classList.contains('light');
+        setTheme(!currentlyDark);
+      });
+    }
+
+    function loadTheme() {
+      const uiState = getUiState();
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const savedDark = uiState.themeDark !== undefined ? uiState.themeDark : prefersDark;
+      setTheme(savedDark);
+    }
+
+    // ========================================================
+    // RESIZABLE WORKSPACE PANE (drag handle, persisted)
+    // ========================================================
+    const resizeHandle = document.getElementById('resizeHandle');
+    const notesPane = document.querySelector('.notes-pane');
+    const NOTES_PANE_MIN = 280;
+    const NOTES_PANE_DEFAULT = 400;
+
+    function setNotesPaneWidth(px, persist) {
+      if (!notesPane) return;
+      const maxW = Math.max(NOTES_PANE_MIN, Math.floor(window.innerWidth * 0.7));
+      const width = Math.min(Math.max(Math.round(px), NOTES_PANE_MIN), maxW);
+      notesPane.style.setProperty('--notes-pane-width', width + 'px');
+      notesPane.style.flexBasis = width + 'px';
+      resizeHandle?.setAttribute('aria-valuenow', String(width));
+      resizeHandle?.setAttribute('aria-valuemax', String(maxW));
+      if (persist) {
+        const uiState = getUiState();
+        uiState.notesPaneWidth = width;
+        saveUiState(uiState);
+      }
+    }
+
+    if (resizeHandle && notesPane) {
+      let dragging = false;
+
+      resizeHandle.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        dragging = true;
+        resizeHandle.setPointerCapture?.(e.pointerId);
+        resizeHandle.classList.add('dragging');
+        document.body.style.cursor = 'col-resize';
+        document.body.style.userSelect = 'none';
+      });
+
+      window.addEventListener('pointermove', (e) => {
+        if (!dragging) return;
+        // Pane grows leftward as the handle moves left: width = window width - cursor x
+        setNotesPaneWidth(window.innerWidth - e.clientX, false);
+      });
+
+      window.addEventListener('pointerup', () => {
+        if (!dragging) return;
+        dragging = false;
+        resizeHandle.classList.remove('dragging');
+        document.body.style.cursor = '';
+        document.body.style.userSelect = '';
+        const match = notesPane.style.flexBasis.match(/(\d+)px/);
+        if (match) setNotesPaneWidth(parseInt(match[1], 10), true);
+      });
+
+      resizeHandle.addEventListener('keydown', (e) => {
+        if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+        e.preventDefault();
+        const match = notesPane.style.flexBasis.match(/(\d+)px/);
+        const current = match ? parseInt(match[1], 10) : NOTES_PANE_DEFAULT;
+        setNotesPaneWidth(current + (e.key === 'ArrowLeft' ? 20 : -20), true);
+      });
+
+      // Restore saved width on load
+      const savedWidth = getUiState().notesPaneWidth;
+      setNotesPaneWidth(typeof savedWidth === 'number' ? savedWidth : NOTES_PANE_DEFAULT, false);
+
+      window.addEventListener('resize', () => {
+        const match = notesPane.style.flexBasis.match(/(\d+)px/);
+        if (match) setNotesPaneWidth(parseInt(match[1], 10), false);
+      });
+    }
+
+    // Section collapse (tools landscape + solution stacks)
+    function setSectionCollapsed(sectionId, collapsed) {
+      const section = document.getElementById(sectionId);
+      if (!section) return;
+      section.classList.toggle('collapsed', collapsed);
+      const btn = section.querySelector('.section-toggle-btn');
+      if (btn) {
+        btn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+        btn.title = collapsed ? 'Expand this section' : 'Collapse this section';
+        const label = btn.querySelector('.section-toggle-label');
+        if (label) label.textContent = collapsed ? 'Expand' : 'Collapse';
+      }
+      const uiState = getUiState();
+      uiState[sectionId] = collapsed;
+      saveUiState(uiState);
+    }
+
+    document.querySelectorAll('.section-toggle-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const sectionId = btn.getAttribute('data-section');
+        const section = document.getElementById(sectionId);
+        if (!section) return;
+        setSectionCollapsed(sectionId, !section.classList.contains('collapsed'));
+      });
+    });
+
+    function loadUiState() {
+      const uiState = getUiState();
+      setWorkspaceHidden(uiState.workspaceHidden === true);
+      setSectionCollapsed('toolsSection', uiState.toolsSection === true);
+      setSectionCollapsed('windowsSetupSection', uiState.windowsSetupSection === true);
+      setSectionCollapsed('solutionsSection', uiState.solutionsSection === true);
+    }
+
+    // Storage Keys
+    const STORAGE_KEY_SCRATCHPAD = 'vibe_coding_scratchpad';
+    const STORAGE_KEY_STACKS = 'vibe_coding_stack_notes';
+    const STORAGE_KEY_CHECKLIST = 'vibe_coding_checklist_v2';
+
+    // Beginner Vibe Checklist
+    const defaultChecklist = [
+      { id: 'start_simple', text: 'Started with pure HTML or Vite before touching complex servers', done: false },
+      { id: 'mobile_meta', text: 'Checked viewport meta tag for smooth mobile experience', done: false },
+      { id: 'windows_terminal', text: 'Installed and opened Windows Terminal or PowerShell 7', done: false },
+      { id: 'windows_runtimes', text: 'Verified Git, Node.js/npm, Python, and GitHub CLI with version commands', done: false },
+      { id: 'github_auth', text: 'Created or signed in to GitHub and ran gh auth login', done: false },
+      { id: 'coding_agent', text: 'Installed one terminal or editor coding agent and reviewed its account/privacy settings', done: false },
+      { id: 'localstorage', text: 'Used browser localStorage to test saving data without a database', done: false },
+      { id: 'github_pages', text: 'Turned on GitHub Pages in repo Settings > Pages for instant free URL', done: false },
+      { id: 'secrets', text: 'Never put secret API keys (OpenAI, Stripe) directly in public frontend code', done: false },
+      { id: 'eyes_wide_open', text: 'Used ai with eyes wide open: checked what data my app collects, stores, and shares', done: false },
+      { id: 'railway_port', text: 'If using Railway: bind server to 0.0.0.0:$PORT', done: false },
+      { id: 'railway_volume', text: 'If using SQLite/PocketBase on Railway: attached a persistent Volume', done: false }
+    ];
+
+    // Elements
+    const scratchpad = document.getElementById('mainScratchpad');
+    const saveStatus = document.getElementById('saveStatus');
+    const toast = document.getElementById('toast');
+    const toastMsg = document.getElementById('toastMsg');
+    const exportBtn = document.getElementById('exportBtn');
+    const clearNotesBtn = document.getElementById('clearNotesBtn');
+    const checklistUl = document.getElementById('checklist');
+    const promptsList = document.getElementById('promptsList');
+
+    // Stack Note Elements
+    const stackNoteInputs = {
+      vanilla: document.getElementById('note-vanilla'),
+      vite: document.getElementById('note-vite'),
+      astro: document.getElementById('note-astro'),
+      pocketbase: document.getElementById('note-pocketbase'),
+      hono: document.getElementById('note-hono'),
+      flask: document.getElementById('note-flask')
+    };
+
+    // Render Prompt Library
+    let activePromptFilter = 'all';
+
+    function renderPrompts(filter = activePromptFilter) {
+      activePromptFilter = filter;
+      promptsList.innerHTML = '';
+      const searchInput = document.getElementById('promptSearch');
+      const query = (searchInput?.value || '').trim().toLowerCase();
+      const filtered = promptLibrary.filter(item => {
+        const matchesFilter = filter === 'all' || item.type === filter;
+        const searchable = `${item.title} ${item.badge} ${item.utility} ${item.prompt}`.toLowerCase();
+        return matchesFilter && (!query || searchable.includes(query));
+      });
+
+      if (filtered.length === 0) {
+        const empty = document.createElement('p');
+        empty.style.cssText = 'padding:1rem;color:var(--text-muted);font-size:.82rem';
+        empty.textContent = 'No prompts match your search and selected filter.';
+        promptsList.appendChild(empty);
+        return;
+      }
+
+      filtered.forEach(p => {
+        const card = document.createElement('div');
+        card.className = 'prompt-card';
+        card.innerHTML = `
+          <div class="prompt-card-top">
+            <div class="prompt-meta">
+              <span class="prompt-badge-type ${p.badgeClass}">${p.badge}</span>
+              <span style="font-size:0.7rem; color: var(--text-subtle);">${p.utility}</span>
+            </div>
+          </div>
+          <div class="prompt-title">${p.title}</div>
+          <div class="prompt-text-box" id="ptext_${p.id}">${escapeHtml(p.prompt)}</div>
+          <div class="prompt-actions">
+            <button class="prompt-action-btn copy-btn" onclick="copyPrompt('${p.id}')">
+              📋 Copy Prompt
+            </button>
+            <button class="prompt-action-btn" onclick="insertPromptToScratchpad('${p.id}')">
+              ✍️ Send to Scratchpad
+            </button>
+          </div>
+        `;
+        promptsList.appendChild(card);
+      });
+    }
+
+    function escapeHtml(text) {
+      return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+
+    window.copyPrompt = function(id) {
+      const item = promptLibrary.find(p => p.id === id);
+      if (!item) return;
+      if (!navigator.clipboard?.writeText) {
+        const textarea = document.createElement('textarea');
+        textarea.value = item.prompt;
+        document.body.appendChild(textarea);
+        textarea.select();
+        const copied = document.execCommand('copy');
+        document.body.removeChild(textarea);
+        showToast(copied ? 'Prompt copied to clipboard!' : 'Select the prompt text to copy');
+        return;
+      }
+      navigator.clipboard.writeText(item.prompt).then(() => {
+        showToast('Prompt copied to clipboard!');
+      }).catch(() => {
+        // Fallback
+        const textarea = document.createElement('textarea');
+        textarea.value = item.prompt;
+        document.body.appendChild(textarea);
+        textarea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textarea);
+        showToast('Prompt copied to clipboard!');
+      });
+    };
+
+    window.insertPromptToScratchpad = function(id) {
+      const item = promptLibrary.find(p => p.id === id);
+      if (!item) return;
+      const header = `\n\n--- Prompt: ${item.title} ---\n`;
+      scratchpad.value = scratchpad.value ? (scratchpad.value + header + item.prompt) : (item.prompt);
+      autoGrowTextarea(scratchpad, 280);
+      triggerAutoSave();
+      switchTab('scratchpad');
+      scratchpad.scrollIntoView({ behavior: 'smooth', block: 'end' });
+      showToast('Prompt inserted into Scratchpad!');
+    };
+
+    // Filter prompts
+    const promptFilterBtns = document.querySelectorAll('.prompt-filter-btn');
+    promptFilterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        promptFilterBtns.forEach(b => {
+          b.classList.remove('active');
+          b.setAttribute('aria-pressed', 'false');
+        });
+        btn.classList.add('active');
+        btn.setAttribute('aria-pressed', 'true');
+        const filter = btn.getAttribute('data-pfilter');
+        renderPrompts(filter);
+      });
+    });
+
+    document.getElementById('promptSearch')?.addEventListener('input', () => {
+      renderPrompts(activePromptFilter);
+    });
+
+    document.querySelectorAll('.copy-command-btn').forEach(button => {
+      button.addEventListener('click', async () => {
+        const command = button.getAttribute('data-copy') || '';
+        if (!command) return;
+        try {
+          await navigator.clipboard.writeText(command);
+        } catch {
+          const textarea = document.createElement('textarea');
+          textarea.value = command;
+          textarea.style.position = 'fixed';
+          textarea.style.opacity = '0';
+          document.body.appendChild(textarea);
+          textarea.select();
+          document.execCommand('copy');
+          document.body.removeChild(textarea);
+        }
+        const original = button.textContent;
+        button.textContent = 'Copied';
+        showToast('Install command copied!');
+        setTimeout(() => { button.textContent = original; }, 1500);
+      });
+    });
+
+    function updatePromptFilterCounts() {
+      const counts = {
+        all: promptLibrary.length,
+        github: promptLibrary.filter(p => p.type === 'github').length,
+        railway: promptLibrary.filter(p => p.type === 'railway').length,
+        baas: promptLibrary.filter(p => p.type === 'baas').length,
+        security: promptLibrary.filter(p => p.type === 'security').length
+      };
+      promptFilterBtns.forEach(btn => {
+        const filter = btn.getAttribute('data-pfilter');
+        const label = btn.textContent.replace(/\s*\(\d+\)\s*$/, '').trim();
+        if (filter === 'all') {
+          btn.textContent = `All (${counts.all})`;
+        } else if (counts[filter] !== undefined) {
+          btn.textContent = `${label} (${counts[filter]})`;
+        }
+      });
+    }
+
+    // Load Data
+    function loadSavedData() {
+      // Load scratchpad
+      const savedScratch = storageGet(STORAGE_KEY_SCRATCHPAD);
+      if (savedScratch !== null) {
+        scratchpad.value = savedScratch;
+      }
+
+      // Load stack notes
+      try {
+        const savedStacks = JSON.parse(storageGet(STORAGE_KEY_STACKS) || '{}');
+        for (const [key, textarea] of Object.entries(stackNoteInputs)) {
+          if (textarea && savedStacks[key]) {
+            textarea.value = savedStacks[key];
+          }
+        }
+      } catch (e) {
+        console.error('Error loading stack notes:', e);
+      }
+
+      // Load checklist
+      renderChecklist();
+
+      // Render prompts
+      renderPrompts('all');
+      updatePromptFilterCounts();
+
+      // Size textareas to their saved content
+      growAllTextareas();
+    }
+
+    // Auto-save Scratchpad
+    let saveTimeout = null;
+    function triggerAutoSave() {
+      saveStatus.textContent = 'Saving...';
+      clearTimeout(saveTimeout);
+      saveTimeout = setTimeout(() => {
+        // Save scratchpad
+        const scratchSaved = storageSet(STORAGE_KEY_SCRATCHPAD, scratchpad.value);
+
+        // Save stack notes
+        const stackNotes = {};
+        for (const [key, textarea] of Object.entries(stackNoteInputs)) {
+          if (textarea) stackNotes[key] = textarea.value;
+        }
+        const stacksSaved = storageSet(STORAGE_KEY_STACKS, JSON.stringify(stackNotes));
+
+        saveStatus.textContent = (scratchSaved && stacksSaved) ? 'Saved to browser' : 'Unable to save locally';
+      }, 400);
+    }
+
+    scratchpad.addEventListener('input', () => {
+      autoGrowTextarea(scratchpad, 280);
+      triggerAutoSave();
+    });
+    for (const textarea of Object.values(stackNoteInputs)) {
+      if (!textarea) continue;
+      textarea.addEventListener('input', () => {
+        autoGrowTextarea(textarea, 75);
+        triggerAutoSave();
+      });
+    }
+
+    // Auto-grow textareas so the pane scrollbar is the only one
+    function autoGrowTextarea(el, min) {
+      el.style.height = 'auto';
+      const max = el.id === 'mainScratchpad' ? 480 : 260;
+      el.style.height = Math.min(Math.max(el.scrollHeight, min), max) + 'px';
+    }
+
+    function growAllTextareas() {
+      autoGrowTextarea(scratchpad, 280);
+      for (const textarea of Object.values(stackNoteInputs)) {
+        if (textarea) autoGrowTextarea(textarea, 75);
+      }
+    }
+
+    // Checklist handling
+    function getChecklistData() {
+      const stored = storageGet(STORAGE_KEY_CHECKLIST);
+      if (!stored) return defaultChecklist;
+      try {
+        const saved = JSON.parse(stored);
+        if (!Array.isArray(saved)) return defaultChecklist;
+        // Merge in newer default items without losing the user's checks
+        const byId = new Map(saved.filter(i => i && i.id).map(i => [i.id, i]));
+        defaultChecklist.forEach(d => {
+          if (!byId.has(d.id)) saved.push({ ...d });
+        });
+        return saved;
+      } catch {
+        return defaultChecklist;
+      }
+    }
+
+    function saveChecklistData(data) {
+      storageSet(STORAGE_KEY_CHECKLIST, JSON.stringify(data));
+      triggerAutoSave();
+    }
+
+    function appendSetupToolRefs(container, text) {
+      const toolNames = ['Windows Terminal', 'PowerShell 7', 'GitHub CLI', 'Node.js', 'Python 3.13', 'Python', 'Git'];
+      const escapedNames = toolNames
+        .sort((a, b) => b.length - a.length)
+        .map(name => name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+      const matcher = new RegExp(`\\b(${escapedNames.join('|')})\\b`, 'g');
+      let lastIndex = 0;
+      let match;
+
+      while ((match = matcher.exec(text)) !== null) {
+        container.appendChild(document.createTextNode(text.slice(lastIndex, match.index)));
+        const reference = document.createElement('span');
+        reference.className = 'setup-tool-ref';
+        reference.tabIndex = 0;
+        reference.title = 'Listed in the Tools Setup for Windows section.';
+        reference.dataset.tooltip = reference.title;
+        reference.textContent = match[0];
+        container.appendChild(reference);
+        lastIndex = matcher.lastIndex;
+      }
+
+      container.appendChild(document.createTextNode(text.slice(lastIndex)));
+    }
+
+    function renderChecklist() {
+      const items = getChecklistData();
+      checklistUl.innerHTML = '';
+      items.forEach((item, index) => {
+        const li = document.createElement('li');
+        li.className = `checklist-item ${item.done ? 'checked' : ''}`;
+        const checkbox = document.createElement('input');
+        checkbox.type = 'checkbox';
+        checkbox.id = `chk_${item.id}`;
+        checkbox.checked = item.done;
+        checkbox.setAttribute('aria-label', item.text);
+        const itemText = document.createElement('span');
+        appendSetupToolRefs(itemText, item.text);
+        li.append(checkbox, itemText);
+        li.querySelector('input').addEventListener('change', (e) => {
+          items[index].done = e.target.checked;
+          saveChecklistData(items);
+          renderChecklist();
+        });
+        checklistUl.appendChild(li);
+      });
+    }
+
+    function resetChecklist() {
+      saveChecklistData(defaultChecklist);
+      renderChecklist();
+      showToast('Checklist reset to defaults');
+    }
+
+    // Filter Chips for Left Side
+    const filterChips = document.querySelectorAll('.filter-chip');
+    const stackCards = document.querySelectorAll('.stack-card');
+
+    filterChips.forEach(chip => {
+      const filter = chip.getAttribute('data-filter');
+      const count = filter === 'all'
+        ? stackCards.length
+        : Array.from(stackCards).filter(card => (card.getAttribute('data-category') || '').split(' ').includes(filter)).length;
+      if (filter === 'all') {
+        chip.textContent = `All Stacks (${count})`;
+      } else {
+        chip.textContent = `${chip.textContent.replace(/\(\d+\)\s*$/, '').trim()} (${count})`;
+      }
+    });
+
+    filterChips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        filterChips.forEach(c => {
+          c.classList.remove('active');
+          c.setAttribute('aria-pressed', 'false');
+        });
+        chip.classList.add('active');
+        chip.setAttribute('aria-pressed', 'true');
+        const filter = chip.getAttribute('data-filter');
+
+        stackCards.forEach(card => {
+          const categories = card.getAttribute('data-category') || '';
+          if (filter === 'all' || categories.includes(filter)) {
+            card.style.display = 'block';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    });
+
+    // Notes Tabs Switching
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const tabContents = {
+      prompts: document.getElementById('promptsTab'),
+      scratchpad: document.getElementById('scratchpadTab'),
+      stackNotes: document.getElementById('stackNotesTab'),
+      checklist: document.getElementById('checklistTab')
+    };
+
+    function switchTab(tabKey) {
+      tabBtns.forEach(b => {
+        if (b.getAttribute('data-tab') === tabKey) {
+          b.classList.add('active');
+          b.setAttribute('aria-selected', 'true');
+          b.tabIndex = 0;
+        } else {
+          b.classList.remove('active');
+          b.setAttribute('aria-selected', 'false');
+          b.tabIndex = -1;
+        }
+      });
+
+      for (const [key, el] of Object.entries(tabContents)) {
+        if (key === tabKey) {
+          el.style.display = (key === 'scratchpad' || key === 'prompts') ? 'flex' : 'block';
+        } else {
+          el.style.display = 'none';
+        }
+      }
+
+      // Re-measure textareas now that they are visible
+      requestAnimationFrame(growAllTextareas);
+    }
+
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab')));
+      btn.addEventListener('keydown', (event) => {
+        if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+        event.preventDefault();
+        const currentIndex = tabBtns.indexOf(btn);
+        let nextIndex = currentIndex;
+        if (event.key === 'ArrowLeft') nextIndex = (currentIndex - 1 + tabBtns.length) % tabBtns.length;
+        if (event.key === 'ArrowRight') nextIndex = (currentIndex + 1) % tabBtns.length;
+        if (event.key === 'Home') nextIndex = 0;
+        if (event.key === 'End') nextIndex = tabBtns.length - 1;
+        const next = tabBtns[nextIndex];
+        switchTab(next.getAttribute('data-tab'));
+        next.focus();
+      });
+    });
+
+    // Focus specific stack note
+    window.focusStackNote = function(stackKey) {
+      switchTab('stackNotes');
+      const targetInput = stackNoteInputs[stackKey];
+      if (targetInput) {
+        setTimeout(() => {
+          targetInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          targetInput.focus();
+        }, 100);
+      }
+    };
+
+    // Show Toast Notification
+    function showToast(text) {
+      toastMsg.textContent = text;
+      toast.classList.add('show');
+      setTimeout(() => {
+        toast.classList.remove('show');
+      }, 2500);
+    }
+
+    // Export to Markdown
+    exportBtn.addEventListener('click', () => {
+      const scratchText = scratchpad.value;
+      let stackNotes = {};
+      try {
+        stackNotes = JSON.parse(storageGet(STORAGE_KEY_STACKS) || '{}');
+        if (!stackNotes || Array.isArray(stackNotes)) stackNotes = {};
+      } catch {
+        stackNotes = {};
+      }
+      const checklistItems = getChecklistData();
+
+      let md = `# Center for Applied ai — Vibe Coding Guide: My Notes\n\n`;
+      md += `*Human Centered ai · Generated on: ${new Date().toLocaleString()}*\n\n`;
+
+      md += `## 📝 General Scratchpad\n\n`;
+      md += scratchText.trim() ? `${scratchText}\n\n` : `*(Empty)*\n\n`;
+
+      md += `## 🛠️ Stack Notes\n\n`;
+      md += `### 1. Single HTML + Tailwind CDN\n${stackNotes.vanilla || '*(No notes)*'}\n\n`;
+      md += `### 2. Vite + React / Vanilla\n${stackNotes.vite || '*(No notes)*'}\n\n`;
+      md += `### 3. Astro (Static & Markdown)\n${stackNotes.astro || '*(No notes)*'}\n\n`;
+      md += `### 4. PocketBase / Supabase Backend\n${stackNotes.pocketbase || '*(No notes)*'}\n\n`;
+      md += `### 5. Hono + HTMX\n${stackNotes.hono || '*(No notes)*'}\n\n`;
+      md += `### 6. Flask / FastAPI Python\n${stackNotes.flask || '*(No notes)*'}\n\n`;
+
+      md += `## ✅ Vibe Coder's Launch Checklist\n\n`;
+      checklistItems.forEach(item => {
+        md += `- [${item.done ? 'x' : ' '}] ${item.text}\n`;
+      });
+
+      const blob = new Blob([md], { type: 'text/markdown' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `vibe-coding-notes-${new Date().toISOString().slice(0,10)}.md`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+
+      showToast('Exported Markdown file!');
+    });
+
+    // Clear All Notes
+    clearNotesBtn.addEventListener('click', () => {
+      if (confirm('Clear your saved scratchpad, stack notes, and checklist progress?')) {
+        scratchpad.value = '';
+        for (const input of Object.values(stackNoteInputs)) {
+          if (input) input.value = '';
+        }
+        storageRemove(STORAGE_KEY_SCRATCHPAD);
+        storageRemove(STORAGE_KEY_STACKS);
+        storageRemove(STORAGE_KEY_CHECKLIST);
+        renderChecklist();
+        triggerAutoSave();
+        showToast('All notes cleared');
+      }
+    });
+
+    // Initialize
+    loadSavedData();
+    loadUiState();
+    loadTheme();
+  </script>
+</body>
+</html>
