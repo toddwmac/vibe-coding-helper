@@ -638,7 +638,6 @@
 
     .tool-class-card.recommended {
       border-color: rgba(168, 85, 247, 0.55);
-      background: linear-gradient(180deg, rgba(168, 85, 247, 0.08) 0%, var(--bg-card) 60%);
     }
 
     .tool-class-header {
@@ -1103,7 +1102,7 @@
       width: 100%;
       min-height: 280px;
       max-height: 480px;
-      background: #0b0f17;
+      background: #090d14;
       border: 1px solid var(--border-color);
       border-radius: var(--radius-sm);
       padding: 0.9rem;
@@ -1152,7 +1151,7 @@
       width: 100%;
       min-height: 75px;
       max-height: 260px;
-      background: #0b0f17;
+      background: #090d14;
       border: 1px solid #1f2d42;
       border-radius: 6px;
       color: #f1f5f9;
@@ -1956,6 +1955,47 @@
     html.light .copy-command-btn { background: #f2eddf; }
     html.light .setup-callout { background: rgba(154, 90, 60, 0.08); }
     html.light .toast { background: #faf7ed; color: #2e3025; border-color: #bdb493; }
+
+    html:not(.light) .hero-banner,
+    html:not(.light) .vibe-callout,
+    html:not(.light) .vibe-factor,
+    html:not(.light) .components-list,
+    html:not(.light) .platform-card,
+    html:not(.light) .tool-class-card,
+    html:not(.light) .tools-path,
+    html:not(.light) .cli-primer,
+    html:not(.light) .cli-primer-step,
+    html:not(.light) .cli-example,
+    html:not(.light) .setup-card,
+    html:not(.light) .install-table-wrap,
+    html:not(.light) .install-table th,
+    html:not(.light) .install-command code,
+    html:not(.light) .setup-callout,
+    html:not(.light) .notes-pane,
+    html:not(.light) .notes-toolbar,
+    html:not(.light) .notes-tabs,
+    html:not(.light) .stack-note-item,
+    html:not(.light) .checklist-container,
+    html:not(.light) .prompt-lib-header,
+    html:not(.light) .prompt-card,
+    html:not(.light) .prompt-text-box,
+    html:not(.light) .brand-footer {
+      box-shadow: inset 0 0 0 9999px rgba(0, 0, 0, 0.15);
+    }
+
+    html:not(.light) .stack-card {
+      box-shadow: var(--shadow-soft), inset 0 0 0 9999px rgba(0, 0, 0, 0.15);
+    }
+
+    html:not(.light) .setup-tool-ref::after {
+      box-shadow: var(--shadow-soft), inset 0 0 0 9999px rgba(0, 0, 0, 0.15);
+    }
+
+    html:not(.light) .scratchpad-textarea,
+    html:not(.light) .stack-note-item textarea,
+    html:not(.light) .prompt-search {
+      background-color: #1e2017;
+    }
   </style>
 </head>
 <body>
